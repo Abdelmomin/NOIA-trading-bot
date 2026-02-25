@@ -1612,3 +1612,1275 @@ aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host fapi.b
 2026-02-25 15:19:55,627 - app.telegram_bot - INFO - Telegram bot stopped
 2026-02-25 15:19:55,627 - app.orchestrator - INFO - Signal Engine stopped
 2026-02-25 15:19:55,627 - app.main - INFO - Signal Engine shutdown complete
+2026-02-25 15:24:23,572 - app.signal_logger - INFO - Logging initialized
+2026-02-25 15:24:23,573 - app.main - INFO - Starting Crypto Futures Signal Engine...
+2026-02-25 15:24:23,576 - app.skill_loader - INFO - Loaded trading rules: confidence=0.7, R:R=1.5
+2026-02-25 15:24:23,580 - app.skill_loader - INFO - Loaded risk rules: max_risk=0.02, loss_limit=3
+2026-02-25 15:24:23,584 - app.skill_loader - INFO - Loaded agent behavior: min_conf=0.7, agreement=0.6
+2026-02-25 15:24:23,585 - app.skill_loader - INFO - All skill files loaded successfully
+2026-02-25 15:24:24,632 - app.orchestrator - INFO - Starting Signal Engine Orchestrator...
+2026-02-25 15:24:24,632 - app.market_engine - INFO - Initializing Market Engine...
+2026-02-25 15:24:26,080 - app.market_engine - INFO - Top 20 symbols: ['BTCUSDT', 'ETHUSDT', 'ALPACAUSDT', 'SOLUSDT', 'XAGUSDT', 'XRPUSDT', 'XAUUSDT', 'ENSOUSDT', 'ESPUSDT', 'DOGEUSDT', 'POWERUSDT', 'BNBUSDT', 'BNXUSDT', 'PIPPINUSDT', 'ALPHAUSDT', 'ZECUSDT', '1000PEPEUSDT', 'BCHUSDT', 'HYPEUSDT', 'AVAXUSDT']
+2026-02-25 15:24:30,344 - app.market_engine - INFO - Market Engine initialized with 20 symbols
+2026-02-25 15:24:31,621 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/setMyCommands "HTTP/1.1 200 OK"
+2026-02-25 15:24:31,623 - app.telegram_bot - INFO - Telegram bot initialized successfully
+2026-02-25 15:24:31,623 - app.orchestrator - INFO - Telegram bot initialized
+2026-02-25 15:24:31,624 - app.orchestrator - INFO - Signal Engine started successfully
+2026-02-25 15:24:31,625 - app.orchestrator - INFO - Starting TP/SL monitoring loop...
+2026-02-25 15:24:31,714 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getMe "HTTP/1.1 200 OK"
+2026-02-25 15:24:31,716 - telegram.ext.Application - INFO - Application started
+2026-02-25 15:24:31,808 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/deleteWebhook "HTTP/1.1 200 OK"
+2026-02-25 15:24:31,810 - app.telegram_bot - INFO - Telegram bot started polling
+2026-02-25 15:24:32,078 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:24:32,643 - app.market_engine - INFO - WebSocket connected successfully
+2026-02-25 15:24:32,816 - app.signal_logger - INFO - Closed signal POWERUSDT_20260225_023302: win (20.15%)
+2026-02-25 15:24:32,817 - app.orchestrator - INFO - TP HIT: POWERUSDT at 0.83386
+2026-02-25 15:24:32,817 - app.signal_logger - WARNING - Signal POWERUSDT_20260225_023302 not found in open signals
+2026-02-25 15:24:32,832 - app.signal_logger - INFO - Closed signal ENSOUSDT_20260225_023304: win (32.87%)
+2026-02-25 15:24:32,832 - app.orchestrator - INFO - TP HIT: ENSOUSDT at 1.8548
+2026-02-25 15:24:32,832 - app.signal_logger - WARNING - Signal ENSOUSDT_20260225_023304 not found in open signals
+2026-02-25 15:24:32,855 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 400 Bad Request"
+2026-02-25 15:24:32,857 - app.telegram_bot - ERROR - Error getting signals: Can't parse entities: unsupported start tag "" at byte offset 1553
+2026-02-25 15:24:33,033 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 200 OK"
+2026-02-25 15:24:42,196 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:24:52,285 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:25:02,377 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:25:12,470 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:25:22,560 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:25:25,984 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:25:26,318 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 200 OK"
+2026-02-25 15:25:33,058 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:25:33,375 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 200 OK"
+2026-02-25 15:25:39,234 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:25:39,600 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 200 OK"
+2026-02-25 15:25:49,353 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:25:59,444 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:26:00,404 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:26:00,739 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 400 Bad Request"
+2026-02-25 15:26:00,742 - app.telegram_bot - ERROR - Error getting signals: Can't parse entities: unsupported start tag "" at byte offset 1553
+2026-02-25 15:26:00,916 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 200 OK"
+2026-02-25 15:26:10,501 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:26:10,820 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:26:11,602 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 200 OK"
+2026-02-25 15:26:13,827 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:26:14,019 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 200 OK"
+2026-02-25 15:26:23,988 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:26:34,081 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:26:44,172 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:26:54,262 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:27:04,352 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:27:14,468 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:27:24,561 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:27:34,650 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:27:44,740 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:27:54,832 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:28:04,921 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:28:15,013 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:28:25,123 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:28:35,469 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:28:45,885 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:28:55,991 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:29:06,090 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:29:16,204 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:29:26,302 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:29:32,288 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:29:32,674 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:29:33,033 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:29:33,374 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:29:33,882 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:29:34,436 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:29:34,955 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:29:35,442 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:29:36,043 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:29:36,515 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 15:29:36,517 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:29:37,097 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:29:37,604 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:29:38,077 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:29:38,687 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:29:39,255 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:29:39,700 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:29:40,322 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:29:40,776 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:29:41,201 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:29:41,641 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:29:46,610 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:29:56,703 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:30:06,793 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:30:16,885 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:30:26,978 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:30:37,287 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:30:47,384 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:30:57,764 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:31:07,857 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:31:17,948 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:31:28,039 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:31:38,129 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:31:48,220 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:31:58,312 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:32:08,411 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:32:18,798 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:32:28,904 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:32:39,000 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:32:49,093 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:32:59,181 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:33:09,533 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:33:19,632 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:33:29,732 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:33:39,824 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:33:49,920 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:34:00,014 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:34:10,105 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:34:16,090 - app.market_engine - INFO - Market Engine stopped
+2026-02-25 15:34:16,417 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:34:16,419 - telegram.ext.Application - INFO - Application is stopping. This might take a moment.
+2026-02-25 15:34:16,419 - telegram.ext.Application - INFO - Application.stop() complete
+2026-02-25 15:34:16,421 - app.telegram_bot - INFO - Telegram bot stopped
+2026-02-25 15:34:16,422 - app.orchestrator - INFO - Signal Engine stopped
+2026-02-25 15:34:16,422 - app.main - INFO - Signal Engine shutdown complete
+2026-02-25 15:34:21,174 - app.signal_logger - INFO - Logging initialized
+2026-02-25 15:34:21,174 - app.main - INFO - Starting Crypto Futures Signal Engine...
+2026-02-25 15:34:21,177 - app.skill_loader - INFO - Loaded trading rules: confidence=0.7, R:R=1.5
+2026-02-25 15:34:21,180 - app.skill_loader - INFO - Loaded risk rules: max_risk=0.02, loss_limit=3
+2026-02-25 15:34:21,184 - app.skill_loader - INFO - Loaded agent behavior: min_conf=0.7, agreement=0.6
+2026-02-25 15:34:21,185 - app.skill_loader - INFO - All skill files loaded successfully
+2026-02-25 15:34:22,236 - app.orchestrator - INFO - Starting Signal Engine Orchestrator...
+2026-02-25 15:34:22,236 - app.market_engine - INFO - Initializing Market Engine...
+2026-02-25 15:34:23,984 - app.market_engine - INFO - Top 20 symbols: ['BTCUSDT', 'ETHUSDT', 'ALPACAUSDT', 'SOLUSDT', 'XAGUSDT', 'XRPUSDT', 'XAUUSDT', 'ENSOUSDT', 'ESPUSDT', 'DOGEUSDT', 'POWERUSDT', 'BNBUSDT', 'BNXUSDT', 'PIPPINUSDT', 'ALPHAUSDT', 'ZECUSDT', '1000PEPEUSDT', 'BCHUSDT', 'HYPEUSDT', 'AVAXUSDT']
+2026-02-25 15:34:27,990 - app.market_engine - INFO - Market Engine initialized with 20 symbols
+2026-02-25 15:34:29,313 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/setMyCommands "HTTP/1.1 200 OK"
+2026-02-25 15:34:29,316 - app.telegram_bot - INFO - Telegram bot initialized successfully
+2026-02-25 15:34:29,316 - app.orchestrator - INFO - Telegram bot initialized
+2026-02-25 15:34:29,316 - app.orchestrator - INFO - Signal Engine started successfully
+2026-02-25 15:34:29,318 - app.orchestrator - INFO - Starting TP/SL monitoring loop...
+2026-02-25 15:34:29,403 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getMe "HTTP/1.1 200 OK"
+2026-02-25 15:34:29,406 - telegram.ext.Application - INFO - Application started
+2026-02-25 15:34:29,487 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/deleteWebhook "HTTP/1.1 200 OK"
+2026-02-25 15:34:29,490 - app.telegram_bot - INFO - Telegram bot started polling
+2026-02-25 15:34:30,189 - app.market_engine - INFO - WebSocket connected successfully
+2026-02-25 15:34:39,765 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:34:49,850 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:34:59,942 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:35:10,027 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:35:20,114 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:35:30,201 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:35:40,287 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:35:50,422 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:36:00,507 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:36:10,593 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:36:20,697 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:36:30,787 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:36:40,871 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:36:44,992 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:36:45,626 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 200 OK"
+2026-02-25 15:36:55,092 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:36:58,048 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:36:58,518 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 200 OK"
+2026-02-25 15:37:08,140 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:37:18,223 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:37:28,308 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:37:32,022 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:37:33,143 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 200 OK"
+2026-02-25 15:37:42,186 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:37:51,345 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:37:51,795 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 200 OK"
+2026-02-25 15:38:01,434 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:38:11,519 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:38:21,602 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:38:31,698 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:38:41,814 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:38:51,907 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:39:01,990 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:39:12,076 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:39:22,160 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:39:29,627 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:39:30,003 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:39:30,379 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:39:30,766 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:39:31,132 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:39:31,617 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:39:32,025 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:39:32,420 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:39:32,422 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:39:32,792 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:39:33,138 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:39:33,503 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 15:39:33,892 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:39:34,295 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:39:34,689 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:39:35,122 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:39:35,513 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 15:39:35,899 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:39:36,262 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:39:36,631 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:39:37,014 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:39:42,523 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:39:52,608 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:40:02,694 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:40:12,782 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:40:22,870 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:40:32,975 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:40:43,120 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:40:53,205 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:41:03,291 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:41:13,375 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:41:23,464 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:41:33,557 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:41:43,646 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:41:53,834 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:42:03,966 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:42:14,049 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:42:24,134 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:42:34,218 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:42:44,303 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:42:54,401 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:43:04,536 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:43:14,949 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:43:25,045 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:43:35,132 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:43:45,220 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:43:55,306 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:44:05,392 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:44:15,482 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:44:25,572 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:44:35,658 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:44:37,529 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:44:38,044 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:44:38,479 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:44:38,904 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:44:39,322 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:44:39,683 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:44:40,074 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:44:40,511 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:44:40,956 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:44:41,389 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:44:41,801 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 15:44:42,163 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:44:42,562 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:44:42,986 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:44:43,434 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:44:43,867 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 15:44:44,308 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:44:44,699 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:44:45,092 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:44:45,571 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:44:45,760 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:44:55,849 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:45:05,937 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:45:27,150 - app.market_engine - INFO - Reconnecting in 3.1s (attempt after 0 errors)...
+2026-02-25 15:45:29,023 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:45:29,433 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 200 OK"
+2026-02-25 15:45:31,209 - app.market_engine - INFO - WebSocket connected successfully
+2026-02-25 15:45:39,159 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:45:49,260 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:45:59,358 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:46:09,454 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:46:19,548 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:46:29,643 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:46:39,738 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:46:49,853 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:46:59,960 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:47:10,053 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:47:20,147 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:47:30,270 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:47:40,363 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:47:50,487 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:48:00,632 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:48:10,728 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:48:20,818 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:48:31,232 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:48:41,324 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:48:51,417 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:49:01,511 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:49:11,625 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:49:21,716 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:49:31,828 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:49:41,940 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:49:46,084 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:49:46,646 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:49:47,142 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:49:47,683 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:49:48,263 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:49:48,801 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:49:49,445 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:49:50,075 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:49:50,627 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:49:51,163 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:49:51,720 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 15:49:52,156 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:49:52,159 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:49:52,579 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:49:53,042 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:49:53,547 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:49:53,934 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 15:49:54,318 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:49:54,726 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:49:55,139 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:49:55,580 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:50:02,249 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:50:12,344 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:50:22,437 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:50:32,545 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:50:42,644 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:50:52,735 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:51:02,830 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:51:10,724 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:51:12,177 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 200 OK"
+2026-02-25 15:51:21,152 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:51:31,248 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:51:41,338 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:51:47,774 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:51:48,904 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 200 OK"
+2026-02-25 15:51:57,870 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:52:07,964 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:52:18,071 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:52:28,164 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:52:38,257 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:52:48,348 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:52:58,442 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:53:08,537 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:53:18,636 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:53:28,726 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:53:38,820 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:53:48,915 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:53:59,005 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:54:09,096 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:54:19,192 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:54:29,296 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:54:39,393 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:54:49,504 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:54:56,281 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:54:56,989 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:54:57,765 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:54:58,565 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:54:59,309 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:55:00,088 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:55:00,100 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:55:00,856 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:55:01,661 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:55:02,509 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:55:03,414 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:55:04,259 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 15:55:05,194 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:55:05,983 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:55:06,933 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:55:07,793 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:55:08,699 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 15:55:09,613 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:55:10,517 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:55:10,526 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:55:11,419 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 15:55:12,329 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 15:55:20,626 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:55:30,729 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:55:40,829 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:55:50,924 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:56:01,027 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:56:11,141 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:56:21,241 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:56:31,337 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:56:41,436 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:56:51,554 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:57:01,689 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:57:11,788 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:57:21,884 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:57:31,983 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:57:42,082 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:57:52,187 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:58:02,283 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:58:12,379 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:58:22,483 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:58:32,585 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:58:42,683 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:58:52,784 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:59:03,050 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:59:13,239 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:59:23,367 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:59:33,822 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:59:43,923 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 15:59:54,185 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:00:04,286 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:00:13,137 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:00:13,989 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:00:15,097 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:00:15,125 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:00:16,275 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:00:17,059 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:00:17,863 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:00:18,698 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:00:19,744 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:00:20,772 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:00:21,859 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:00:22,720 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 16:00:23,672 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:00:24,536 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:00:25,340 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:00:25,349 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:00:26,211 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:00:27,050 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 16:00:28,100 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:00:29,463 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:00:30,378 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:00:31,367 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:00:35,478 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:00:45,581 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:00:55,703 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:01:05,802 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:01:15,927 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:01:26,024 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:01:36,128 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:01:46,239 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:01:56,341 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:02:06,436 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:02:16,771 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:02:26,858 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:02:36,958 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:02:47,041 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:02:57,128 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:03:07,247 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:03:17,341 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:03:27,435 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:03:37,520 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:03:47,616 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:03:57,723 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:04:07,805 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:04:17,894 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:04:27,981 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:04:38,088 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:04:48,212 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:04:58,304 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:05:08,388 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:05:18,471 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:05:28,563 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:05:32,134 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:05:32,949 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:05:33,786 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:05:34,668 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:05:35,574 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:05:36,469 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:05:37,342 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:05:38,233 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:05:39,104 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:05:39,121 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:05:39,951 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:05:40,816 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 16:05:41,650 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:05:42,558 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:05:43,434 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:05:44,298 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:05:45,148 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 16:05:46,005 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:05:46,801 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:05:47,626 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:05:48,433 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:05:49,228 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:05:59,319 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:06:09,406 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:06:19,495 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:06:29,600 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:06:39,689 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:06:49,793 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:06:59,885 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:07:09,976 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:07:20,064 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:07:30,149 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:07:32,446 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:07:33,651 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 200 OK"
+2026-02-25 16:07:42,550 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:07:45,357 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:07:45,730 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 200 OK"
+2026-02-25 16:07:55,500 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:08:05,649 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:08:16,047 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:08:26,171 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:08:36,338 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:08:46,487 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:08:56,597 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:09:06,728 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:09:16,838 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:09:27,013 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:09:37,140 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:09:47,258 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:09:57,992 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:10:08,138 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:10:18,274 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:10:28,397 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:10:38,520 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:10:52,202 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:10:52,220 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:10:57,040 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:11:01,666 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:11:06,571 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:11:11,148 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:11:11,252 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:11:15,309 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:11:18,730 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:11:22,380 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:11:28,891 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:11:28,981 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:11:35,256 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:11:42,072 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 16:11:47,180 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:11:51,970 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:11:54,250 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:11:58,515 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:12:01,917 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 16:12:06,838 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:12:11,409 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:12:15,663 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:12:15,818 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:12:19,580 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:12:30,132 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:12:40,331 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:12:50,477 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:13:00,791 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:13:10,911 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:13:21,010 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:13:31,265 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:13:41,742 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:13:52,319 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:14:02,490 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:14:12,658 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:14:22,823 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:14:33,012 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:14:43,425 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:14:53,545 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:15:03,702 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:15:14,201 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:15:24,334 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:15:34,623 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:15:44,756 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:15:55,589 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:16:07,053 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:16:17,418 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:16:27,515 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:16:37,625 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:16:47,723 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:16:57,851 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:17:07,975 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:17:18,097 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:17:21,139 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:17:22,274 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:17:23,598 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:17:25,078 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:17:26,152 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:17:27,318 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:17:28,720 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:17:28,813 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:17:30,585 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:17:31,870 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:17:32,992 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:17:33,921 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 16:17:35,085 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:17:36,360 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:17:37,351 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:17:38,407 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:17:39,382 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 16:17:40,484 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:17:41,720 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:17:41,734 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:17:42,941 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:17:44,474 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:17:51,867 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:18:01,976 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:18:12,085 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:18:22,190 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:18:32,284 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:18:42,378 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:18:52,481 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:19:02,653 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:19:12,753 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:19:22,859 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:19:32,994 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:19:43,109 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:19:53,228 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:20:03,330 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:20:13,426 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:20:23,515 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:20:33,610 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:20:43,706 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:20:53,799 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:21:03,900 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:21:14,020 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:21:24,887 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:21:34,995 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:21:45,091 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:21:55,185 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:22:05,277 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:22:15,366 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:22:25,463 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:22:35,555 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:22:45,307 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:22:46,145 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:22:46,152 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:22:47,024 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:22:47,849 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:22:48,729 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:22:49,656 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:22:50,524 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:22:51,657 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:22:52,528 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:22:53,414 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:22:54,282 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 16:22:55,210 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:22:56,298 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:22:56,302 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:22:57,221 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:22:58,171 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:22:59,136 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 16:23:00,284 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:23:01,265 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:23:02,256 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:23:04,539 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:23:06,411 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:23:16,563 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:23:26,651 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:23:36,752 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:23:46,861 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:23:56,952 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:24:07,060 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:24:17,155 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:24:27,253 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:24:37,395 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:24:47,513 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:24:57,639 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:25:07,808 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:25:17,934 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:25:28,042 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:25:38,153 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:25:48,265 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:25:58,385 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:26:08,506 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:26:18,614 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:26:28,721 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:26:38,824 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:26:48,932 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:26:59,067 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:27:09,334 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:27:19,448 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:27:29,587 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:27:39,708 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:27:49,845 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:27:59,983 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:28:05,434 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:28:06,310 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:28:07,218 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:28:08,060 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:28:09,297 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:28:10,598 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:28:10,601 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:28:11,527 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:28:12,540 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:28:13,465 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:28:14,405 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:28:15,691 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 16:28:16,590 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:28:17,605 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:28:18,569 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:28:19,545 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:28:20,691 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 16:28:20,720 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:28:21,552 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:28:22,489 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:28:23,499 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:28:24,512 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:28:30,845 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:28:41,013 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:28:51,130 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:29:01,229 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:29:11,364 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:29:22,335 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:29:32,465 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:29:42,614 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:29:52,720 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:30:02,861 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:30:12,988 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:30:23,107 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:30:33,206 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:30:43,305 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:30:53,414 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:31:03,524 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:31:13,632 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:31:23,769 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:31:33,888 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:31:44,018 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:31:54,119 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:32:04,216 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:32:14,349 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:32:24,477 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:32:34,631 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:32:44,727 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:32:54,831 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:33:04,960 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:33:15,061 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:33:25,465 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:33:25,475 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:33:26,477 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:33:27,518 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:33:28,424 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:33:30,023 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:33:31,429 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:33:33,628 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:33:35,576 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:33:35,616 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:33:36,623 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:33:37,514 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:33:38,513 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 16:33:39,748 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:33:40,955 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:33:44,364 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:33:45,110 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:33:45,958 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 16:33:45,969 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:33:46,638 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:33:47,244 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:33:47,698 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:33:48,218 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:33:56,071 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:34:06,162 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:34:16,264 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:34:26,349 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:34:36,437 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:34:46,595 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:34:56,689 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:35:06,848 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:35:16,973 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:35:27,102 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:35:37,257 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:35:47,367 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:35:57,482 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:36:07,610 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:36:17,736 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:36:27,871 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:36:37,966 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:36:48,059 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:36:58,168 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:37:08,282 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:37:18,389 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:37:28,487 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:37:38,582 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:37:48,675 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:37:58,765 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:38:08,854 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:38:18,943 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:38:29,037 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:38:39,125 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:38:49,208 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:38:49,239 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:38:50,197 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:38:51,223 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:38:52,170 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:38:53,235 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:38:54,239 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:38:55,220 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:38:56,181 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:38:57,273 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:38:58,300 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:38:59,274 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 16:38:59,362 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:39:00,478 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:39:01,518 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:39:02,788 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:39:04,359 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:39:05,752 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 16:39:06,927 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:39:08,028 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:39:09,255 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:39:10,317 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:39:10,328 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:39:20,458 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:39:30,566 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:39:40,677 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:39:50,775 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:40:00,895 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:40:10,986 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:40:21,088 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:40:31,184 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:40:41,290 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:40:51,391 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:41:01,495 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:41:11,598 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:41:21,708 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:41:31,806 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:41:41,908 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:41:52,027 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:42:02,122 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:42:12,210 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:42:22,297 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:42:32,395 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:42:42,513 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:42:52,956 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:43:03,045 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:43:13,128 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:43:23,213 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:43:33,296 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:43:43,380 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:43:53,469 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:44:03,554 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:44:10,777 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:44:11,215 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:44:11,596 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:44:12,024 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:44:12,488 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:44:12,910 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:44:13,324 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:44:13,779 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:44:14,211 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:44:14,212 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:44:14,614 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:44:15,026 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 16:44:15,492 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:44:15,929 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:44:16,371 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:44:16,872 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:44:17,313 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 16:44:17,752 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:44:18,178 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:44:18,597 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:44:19,014 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:44:24,299 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:44:34,400 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:44:44,486 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:44:54,576 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:45:04,665 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:45:14,754 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:45:25,426 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:45:35,527 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:45:45,614 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:45:55,708 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:46:05,793 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:46:16,124 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:46:26,211 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:46:36,297 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:46:46,382 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:46:56,475 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:47:06,570 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:47:16,656 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:47:26,742 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:47:36,828 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:47:46,914 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:47:57,002 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:48:07,087 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:48:17,177 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:48:27,263 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:48:37,352 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:48:47,438 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:48:57,525 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:49:07,612 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:49:17,713 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:49:19,446 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:49:19,903 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:49:20,322 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:49:20,734 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:49:21,301 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:49:22,056 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:49:22,824 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:49:23,556 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:49:24,249 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:49:24,929 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:49:25,598 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 16:49:26,492 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:49:27,235 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:49:27,924 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:49:27,931 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:49:28,593 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:49:30,058 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 16:49:31,237 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:49:32,507 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:49:33,538 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:49:34,521 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:49:38,040 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:49:48,133 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:49:58,247 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:50:08,402 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:50:18,502 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:50:28,603 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:50:38,710 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:50:48,809 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:50:58,917 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:51:09,056 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:51:19,186 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:51:29,282 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:51:39,373 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:51:49,463 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:51:59,573 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:52:09,709 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:52:19,822 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:52:29,918 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:52:40,011 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:52:50,140 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:53:00,356 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:53:10,694 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:53:20,788 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:53:30,889 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:53:41,011 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:53:51,104 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:54:01,205 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:54:11,303 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:54:21,403 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:54:31,509 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:54:35,449 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:54:36,447 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:54:37,538 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:54:38,562 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:54:39,436 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:54:40,338 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:54:41,252 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:54:42,253 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:54:42,262 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:54:43,316 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:54:44,256 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:54:45,240 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 16:54:46,193 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:54:47,130 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:54:48,137 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:54:49,196 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:54:50,330 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 16:54:51,374 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:54:52,415 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:54:52,426 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:54:53,447 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 16:54:54,522 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:55:02,561 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:55:12,654 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:55:22,753 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:55:32,842 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:55:42,950 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:55:53,271 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:56:03,378 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:56:13,485 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:56:23,575 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:56:33,669 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:56:43,766 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:56:53,859 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:57:03,950 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:57:14,038 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:57:24,136 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:57:34,250 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:57:44,353 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:57:54,460 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:58:04,577 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:58:14,716 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:58:24,832 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:58:34,925 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:58:45,016 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:58:55,107 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:59:05,200 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:59:15,300 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:59:25,402 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:59:35,501 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:59:45,592 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:59:55,262 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:59:55,995 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:59:55,997 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 16:59:56,725 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:59:57,496 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:59:58,344 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:59:59,060 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 16:59:59,887 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:00:00,681 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:00:01,570 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:00:02,812 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:00:03,796 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 17:00:04,732 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:00:05,779 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:00:06,733 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:00:06,741 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:00:07,757 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:00:08,680 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 17:00:09,608 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:00:10,561 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:00:11,533 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:00:12,484 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:00:16,849 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:00:26,975 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:00:37,097 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:00:47,190 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:00:57,287 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:01:07,403 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:01:17,492 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:01:27,604 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:01:37,712 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:01:47,812 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:01:57,914 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:02:08,012 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:02:18,115 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:02:28,212 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:02:38,302 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:02:48,390 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:02:58,510 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:03:08,960 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:03:19,101 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:03:29,285 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:03:39,410 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:03:49,519 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:03:59,738 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:04:09,859 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:04:19,967 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:04:30,092 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:04:40,207 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:04:50,336 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:05:00,465 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:05:10,575 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:05:13,450 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:05:14,668 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:05:15,631 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:05:16,543 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:05:17,584 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:05:18,887 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:05:19,854 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:05:20,888 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:05:20,891 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:05:21,923 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:05:22,841 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:05:23,792 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 17:05:24,753 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:05:25,756 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:05:26,731 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:05:27,708 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:05:28,742 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 17:05:29,743 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:05:30,811 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:05:32,152 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:05:32,177 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:05:33,237 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:05:42,336 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:05:52,448 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:06:02,572 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:06:12,679 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:06:22,789 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:06:32,900 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:06:43,007 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:06:53,124 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:07:03,229 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:07:13,339 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:07:23,446 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:07:33,550 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:07:43,700 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:07:53,805 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:08:03,912 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:08:14,018 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:08:24,128 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:08:34,233 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:08:44,339 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:08:54,446 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:09:04,552 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:09:07,900 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:09:08,426 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 200 OK"
+2026-02-25 17:09:14,358 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:09:18,009 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 200 OK"
+2026-02-25 17:09:24,868 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:09:25,630 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:09:25,965 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/sendMessage "HTTP/1.1 200 OK"
+2026-02-25 17:09:35,764 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:09:45,872 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:09:55,981 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:10:06,095 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:10:16,213 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:10:26,331 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:10:34,329 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:10:35,319 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:10:36,228 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:10:37,102 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:10:37,108 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:10:38,075 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:10:39,095 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:10:40,098 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:10:41,053 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:10:41,980 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:10:43,032 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:10:44,086 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 17:10:45,079 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:10:46,142 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:10:47,115 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:10:48,109 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:10:48,112 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:10:49,128 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 17:10:50,116 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:10:51,119 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:10:52,093 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:10:53,119 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:10:58,262 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:11:08,370 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:11:18,478 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:11:28,789 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:11:39,739 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:11:49,850 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:11:59,964 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:12:10,077 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:12:20,197 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:12:30,310 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:12:40,421 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:12:50,547 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:13:00,688 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:13:10,813 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:13:20,950 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:13:31,103 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:13:41,332 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:13:51,468 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:14:01,586 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:14:11,708 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:14:21,823 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:14:31,977 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:14:42,103 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:14:52,233 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:15:02,373 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:15:12,495 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:15:22,624 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:15:32,730 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:15:42,845 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:15:52,955 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:15:54,426 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:15:55,577 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:15:56,558 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:15:57,567 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:15:58,614 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:15:59,682 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:16:00,761 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:16:01,977 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:16:02,958 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:16:03,933 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:16:03,935 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:16:04,936 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 17:16:05,891 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:16:06,976 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:16:07,943 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:16:09,127 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:16:10,219 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 17:16:11,263 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:16:12,259 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:16:13,324 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:16:14,415 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:16:14,419 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:16:24,549 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:16:34,673 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:16:44,786 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:16:54,903 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:17:05,021 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:17:15,132 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:17:25,245 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:17:35,370 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:17:45,483 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:17:55,600 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:18:05,714 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:18:15,829 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:18:26,001 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:18:36,133 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:18:46,262 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:18:56,423 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:19:06,550 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:19:16,698 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:19:26,871 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:19:36,989 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:19:47,357 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:19:57,459 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:20:07,576 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:20:17,696 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:20:27,806 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:20:37,912 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:20:48,012 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:20:58,126 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:21:08,246 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:21:15,446 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:21:16,385 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:21:17,382 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:21:18,346 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:21:18,349 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:21:19,325 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:21:20,360 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:21:21,334 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:21:22,302 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:21:23,303 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:21:24,295 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:21:25,303 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 17:21:26,251 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:21:27,284 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:21:28,286 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:21:29,229 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:21:29,233 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:21:30,255 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 17:21:31,207 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:21:32,167 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:21:33,163 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:21:34,157 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:21:39,341 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:21:49,456 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:21:59,558 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:22:09,689 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:22:19,812 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:22:29,923 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:22:40,029 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:22:52,119 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:23:02,296 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:23:12,402 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:23:22,519 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:23:32,660 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:23:42,788 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:23:52,923 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:24:03,041 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:24:13,171 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:24:23,292 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:24:33,408 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:24:43,529 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:24:53,655 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:25:03,817 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:25:13,962 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:25:24,098 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:25:34,330 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:25:45,019 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:25:55,808 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:26:05,916 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:26:16,061 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:26:26,261 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:26:34,666 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:26:35,104 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:26:35,597 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:26:36,099 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:26:36,558 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:26:37,007 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:26:37,008 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:26:37,437 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:26:37,916 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:26:38,367 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:26:38,803 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:26:39,295 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.66 below threshold 0.7
+2026-02-25 17:26:39,809 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:26:40,307 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:26:40,823 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:26:41,310 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:26:41,780 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.45 below threshold 0.7
+2026-02-25 17:26:42,281 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:26:42,717 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:26:43,180 - app.signal_logger - INFO - Logged rejected signal: Confidence 0.60 below threshold 0.7
+2026-02-25 17:26:43,673 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents
+2026-02-25 17:26:48,348 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:26:58,486 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:27:08,727 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:27:18,843 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:27:28,988 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:27:39,093 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:27:49,208 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:27:59,343 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:28:09,462 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:28:19,575 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:28:29,703 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:28:39,892 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:28:50,053 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:29:00,209 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:29:10,324 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:29:20,459 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:29:30,625 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:29:40,810 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:29:51,025 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:30:01,157 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:30:11,257 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:30:21,358 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:30:31,457 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:30:41,557 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:30:51,670 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:31:01,777 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:31:11,914 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:31:22,053 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:31:32,151 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:31:42,250 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8368226232:AAHPsK_DGe0mL0L11J_elqNOZvmj7stDT-s/getUpdates "HTTP/1.1 200 OK"
+2026-02-25 17:31:44,467 - app.signal_logger - INFO - Logged rejected signal: No actionable signals from agents

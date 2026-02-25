@@ -5,7 +5,9 @@ Provides commands to check status, analyze symbols, and control the engine.
 
 import asyncio
 import logging
+import html
 from typing import Optional
+from datetime import datetime
 
 import aiohttp
 from telegram import Update, BotCommand
@@ -105,6 +107,8 @@ class TelegramBotHandler:
             self.application.add_handler(CommandHandler("pause", self.cmd_pause))
             self.application.add_handler(CommandHandler("resume", self.cmd_resume))
             self.application.add_handler(CommandHandler("mtf", self.cmd_mtf))
+            self.application.add_handler(CommandHandler("active", self.cmd_active))
+            self.application.add_handler(CommandHandler("close", self.cmd_close))
             
             # Set bot commands menu
             await self.application.bot.set_my_commands([
@@ -115,6 +119,8 @@ class TelegramBotHandler:
                 BotCommand("analyze", "Analyze a symbol (e.g., /analyze BTCUSDT)"),
                 BotCommand("risk", "Show risk management status"),
                 BotCommand("signals", "Show recent signals"),
+                BotCommand("active", "Show active/open trades"),
+                BotCommand("close", "Close a trade (e.g., /close BTCUSDT)"),
                 BotCommand("market", "Get market data for a symbol"),
                 BotCommand("performance", "Show signal performance analytics"),
                 BotCommand("pause", "Pause signal generation"),
@@ -196,7 +202,11 @@ Use /help to see available commands.
 /analyze SYMBOL - Analyze a symbol (e.g., /analyze BTCUSDT)
 /mtf SYMBOL - Multi-timeframe analysis (e.g., /mtf BTCUSDT)
 /signals - Show recent signals
+/active - Show active/open trades with live P&L
 /performance - Show signal performance analytics
+
+<b>Trade Management:</b>
+/close SYMBOL - Manually close a trade (e.g., /close BTCUSDT)
 
 <b>Risk Management:</b>
 /risk - Show risk management status
@@ -222,28 +232,60 @@ Use /help to see available commands.
         try:
             status = self.orchestrator.get_status()
             risk_status = status.get("risk_status", {})
+            signal_stats = status.get("signal_stats", {})
+            
+            # Get performance analytics for win/loss data
+            analytics = self.orchestrator.signal_logger.get_performance_analytics()
+            
+            # Get open trades count
+            open_signals = len(self.orchestrator.signal_logger.open_signals)
+            
+            # System health indicator
+            if status['is_running'] and not status.get('is_paused', False):
+                health_emoji = "🟢"
+                health_text = "ONLINE"
+            elif status.get('is_paused', False):
+                health_emoji = "🟡"
+                health_text = "PAUSED"
+            else:
+                health_emoji = "🔴"
+                health_text = "OFFLINE"
             
             message = f"""
-<b>Engine Status</b>
+══════════════════════════════
+{health_emoji} <b>ENGINE STATUS: {health_text}</b>
+══════════════════════════════
 
-<b>System:</b>
-Running: {'Yes' if status['is_running'] else 'No'}
-Paused: {'Yes' if status.get('is_paused', False) else 'No'}
-Tracked Symbols: {status['tracked_symbols']}
+<b>📡 System:</b>
+├ Running: {'✅ Yes' if status['is_running'] else '❌ No'}
+├ Paused: {'⏸️ Yes' if status.get('is_paused', False) else '▶️ No'}
+└ Tracked Symbols: <b>{status['tracked_symbols']}</b>
 
-<b>MTF Analysis:</b>
-Enabled: {'Yes' if status.get('mtf_enabled', False) else 'No'}
-Strict Mode: {'Yes' if status.get('mtf_strict_mode', False) else 'No'}
+<b>📊 MTF Analysis:</b>
+├ Enabled: {'✅ Yes' if status.get('mtf_enabled', False) else '❌ No'}
+└ Strict Mode: {'✅ Yes' if status.get('mtf_strict_mode', False) else '❌ No'}
 
-<b>Risk Status:</b>
-Balance: ${risk_status.get('account_balance', 0):.2f}
-Exposure: {risk_status.get('exposure_percent', 0):.1f}%
-Open Positions: {risk_status.get('open_positions', 0)}/{risk_status.get('max_positions', 3)}
-Consecutive Losses: {risk_status.get('consecutive_losses', 0)}
-In Cooldown: {'Yes' if risk_status.get('in_cooldown', False) else 'No'}
+<b>💰 Account:</b>
+├ Balance: <code>${risk_status.get('account_balance', 0):.2f}</code>
+├ Exposure: <b>{risk_status.get('exposure_percent', 0):.1f}%</b>
+├ Daily P&L: <code>${risk_status.get('daily_pnl', 0):.2f}</code>
+└ Open Trades: <b>{risk_status.get('open_positions', 0)}/{risk_status.get('max_positions', 3)}</b>
 
-<b>Signal Stats:</b>
-Total Signals: {status.get('signal_stats', {}).get('total_signals', 0)}
+<b>📈 Signal Stats:</b>
+├ Total Signals: <b>{signal_stats.get('total_signals', 0)}</b>
+├ Active Trades: <b>{open_signals}</b>
+├ Wins: <b>{analytics.get('wins', 0)}</b> 🟢
+├ Losses: <b>{analytics.get('losses', 0)}</b> 🔴
+├ Win Rate: <b>{analytics.get('win_rate', 0):.1f}%</b>
+└ Total P&L: <b>{analytics.get('total_pnl_pct', 0):.2f}%</b>
+
+<b>⚠️ Risk Controls:</b>
+├ Consecutive Losses: <b>{risk_status.get('consecutive_losses', 0)}/3</b>
+└ Cooldown: {'🛑 Active' if risk_status.get('in_cooldown', False) else '✅ Clear'}
+
+══════════════════════════════
+<i>Use /active to see open trades</i>
+<i>Use /performance for detailed analytics</i>
 """
             await update.message.reply_text(message, parse_mode="HTML")
         except Exception as e:
@@ -432,11 +474,9 @@ Daily P&L: ${risk_status['daily_pnl']:.2f}
                 await update.message.reply_text("📭 No recent signals.")
                 return
             
-            message = f"""
-{'═' * 32}
-📊 <b>RECENT SIGNALS</b> 📊
-{'═' * 32}
-"""
+            message = "══════════════════════════════\n"
+            message += "📊 <b>RECENT SIGNALS</b> 📊\n"
+            message += "══════════════════════════════\n"
             
             for i, log_entry in enumerate(recent_signals, 1):
                 # Signal data is nested inside 'signal' key
@@ -451,7 +491,10 @@ Daily P&L: ${risk_status['daily_pnl']:.2f}
                 sl = sig.get('sl', 0)
                 tp = sig.get('tp', 0)
                 confidence = sig.get('confidence', 0)
-                reasoning = sig.get('reasoning', '')[:150]
+                
+                # Escape HTML in reasoning to prevent parse errors
+                raw_reasoning = sig.get('reasoning', '')[:100]
+                reasoning = html.escape(raw_reasoning) if raw_reasoning else ''
                 
                 # Direction emoji and styling
                 if direction == 'BUY':
@@ -495,27 +538,22 @@ Daily P&L: ${risk_status['daily_pnl']:.2f}
                 # Format time nicely
                 time_str = timestamp[:16].replace('T', ' ') if len(timestamp) > 16 else timestamp
                 
-                message += f"""
-{'─' * 32}
-{direction_emoji} <b>#{i} {symbol}</b> │ <b>{direction_text}</b>
-{'─' * 32}
-⏱ Timeframe: <b>{timeframe.upper()}</b>
-🎯 Confidence: <b>{confidence:.0%}</b> {conf_emoji}
-
-📊 <b>Levels:</b>
-▫️ Entry: <code>{entry:.6f}</code>
-🛑 SL: <code>{sl:.6f}</code> <b>(-{sl_pct:.2f}%)</b>
-🎯 TP: <code>{tp:.6f}</code> <b>(+{tp_pct:.2f}%)</b>
-
-⚖️ R:R: <b>{rr_ratio:.2f}</b> │ 💰 Size: <code>${position_size:.2f}</code>
-⚡ Leverage: <b>{leverage}x</b>
-
-💡 <i>{reasoning}{'...' if len(reasoning) >= 150 else ''}</i>
-
-🕐 {time_str}
-"""
+                message += f"\n──────────────────────────────\n"
+                message += f"{direction_emoji} <b>#{i} {symbol}</b> | <b>{direction_text}</b>\n"
+                message += f"──────────────────────────────\n"
+                message += f"⏱ TF: <b>{timeframe.upper()}</b> | 🎯 Conf: <b>{confidence:.0%}</b> {conf_emoji}\n\n"
+                message += f"📊 <b>Levels:</b>\n"
+                message += f"   ▫️ Entry: <code>{entry:.6f}</code>\n"
+                message += f"   🛑 SL: <code>{sl:.6f}</code> (-{sl_pct:.2f}%)\n"
+                message += f"   🎯 TP: <code>{tp:.6f}</code> (+{tp_pct:.2f}%)\n\n"
+                message += f"⚖️ R:R: <b>{rr_ratio:.2f}</b> | 💰 ${position_size:.2f} | ⚡ {leverage}x\n"
+                
+                if reasoning:
+                    message += f"\n💡 <i>{reasoning}...</i>\n"
+                
+                message += f"🕐 {time_str}\n"
             
-            message += f"\n{'═' * 32}"
+            message += "\n══════════════════════════════"
             
             await update.message.reply_text(message, parse_mode="HTML")
         except Exception as e:
@@ -813,6 +851,219 @@ Proximity to Key Level: {mtf_analysis.key_level_proximity:.2f}%
             
         except Exception as e:
             logger.error(f"Error in MTF analysis for {symbol}: {e}")
+            await update.message.reply_text(f"Error: {e}")
+    
+    async def cmd_active(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+        """Handle /active command - Show currently open trades with live P&L."""
+        if not self._is_authorized(update):
+            await update.message.reply_text("Unauthorized access.")
+            return
+        
+        if not self.orchestrator:
+            await update.message.reply_text("Engine not connected.")
+            return
+        
+        try:
+            # Get open signals from signal logger
+            open_signals = self.orchestrator.signal_logger.get_open_signals()
+            
+            if not open_signals:
+                await update.message.reply_text("📭 No active trades at the moment.")
+                return
+            
+            # Fetch live prices for all symbols
+            symbols = list(set(sig['symbol'] for sig in open_signals))
+            prices = await self.orchestrator._fetch_live_prices(symbols)
+            
+            message = "══════════════════════════════\n"
+            message += "📊 <b>ACTIVE TRADES</b> 📊\n"
+            message += f"══════════════════════════════\n"
+            message += f"Total Open: <b>{len(open_signals)}</b>\n"
+            
+            total_pnl = 0
+            
+            for i, sig in enumerate(open_signals, 1):
+                symbol = sig.get('symbol', 'N/A')
+                direction = sig.get('direction', 'N/A')
+                entry = sig.get('entry', 0)
+                sl = sig.get('sl', 0)
+                tp = sig.get('tp', 0)
+                position_size = sig.get('position_size', 0)
+                opened_at = sig.get('opened_at', 'N/A')
+                timeframe = sig.get('timeframe', '1m')
+                
+                # Get live price
+                current_price = prices.get(symbol, entry)
+                
+                # Calculate live P&L
+                if direction == 'BUY':
+                    pnl_percent = ((current_price - entry) / entry) * 100
+                    progress_to_tp = ((current_price - entry) / (tp - entry)) * 100 if tp > entry else 0
+                    progress_to_sl = ((entry - current_price) / (entry - sl)) * 100 if entry > sl else 0
+                else:
+                    pnl_percent = ((entry - current_price) / entry) * 100
+                    progress_to_tp = ((entry - current_price) / (entry - tp)) * 100 if entry > tp else 0
+                    progress_to_sl = ((current_price - entry) / (sl - entry)) * 100 if sl > entry else 0
+                
+                progress_to_tp = max(0, min(100, progress_to_tp))
+                progress_to_sl = max(0, min(100, progress_to_sl))
+                
+                pnl_amount = position_size * (pnl_percent / 100)
+                total_pnl += pnl_amount
+                
+                # Direction emoji and styling
+                if direction == 'BUY':
+                    direction_emoji = "🟢"
+                    direction_text = "LONG"
+                else:
+                    direction_emoji = "🔴"
+                    direction_text = "SHORT"
+                
+                # P&L emoji
+                if pnl_percent >= 0:
+                    pnl_emoji = "📈"
+                    pnl_sign = "+"
+                else:
+                    pnl_emoji = "📉"
+                    pnl_sign = ""
+                
+                # Progress bar to TP
+                filled = int(progress_to_tp / 10)
+                progress_bar = "█" * filled + "░" * (10 - filled)
+                
+                # Format time
+                time_str = opened_at[:16].replace('T', ' ') if len(opened_at) > 16 else opened_at
+                
+                message += f"\n──────────────────────────────\n"
+                message += f"{direction_emoji} <b>#{i} {symbol}</b> | <b>{direction_text}</b>\n"
+                message += f"──────────────────────────────\n"
+                message += f"⏱ TF: <b>{timeframe.upper()}</b>\n\n"
+                message += f"📊 <b>Prices:</b>\n"
+                message += f"   ▫️ Entry: <code>{entry:.6f}</code>\n"
+                message += f"   💹 Current: <code>{current_price:.6f}</code>\n"
+                message += f"   🛑 SL: <code>{sl:.6f}</code>\n"
+                message += f"   🎯 TP: <code>{tp:.6f}</code>\n\n"
+                message += f"{pnl_emoji} <b>Live P&L:</b> {pnl_sign}{pnl_percent:.2f}% ({pnl_sign}${abs(pnl_amount):.2f})\n"
+                message += f"💰 Position: ${position_size:.2f}\n\n"
+                message += f"Progress to TP: [{progress_bar}] {progress_to_tp:.0f}%\n"
+                message += f"🕐 Opened: {time_str}\n"
+            
+            # Summary
+            message += f"\n══════════════════════════════\n"
+            if total_pnl >= 0:
+                message += f"💰 <b>Total Unrealized P&L:</b> +${total_pnl:.2f} 🟢\n"
+            else:
+                message += f"💸 <b>Total Unrealized P&L:</b> ${total_pnl:.2f} 🔴\n"
+            message += f"══════════════════════════════\n"
+            message += f"\n<i>Use /close SYMBOL to manually close a trade</i>"
+            
+            await update.message.reply_text(message, parse_mode="HTML")
+            
+        except Exception as e:
+            logger.error(f"Error getting active trades: {e}")
+            await update.message.reply_text(f"Error: {e}")
+    
+    async def cmd_close(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+        """Handle /close command - Manually close a position."""
+        if not self._is_authorized(update):
+            await update.message.reply_text("Unauthorized access.")
+            return
+        
+        if not self.orchestrator:
+            await update.message.reply_text("Engine not connected.")
+            return
+        
+        if not context.args:
+            await update.message.reply_text(
+                "Please specify a symbol. Example: /close BTCUSDT"
+            )
+            return
+        
+        symbol = context.args[0].upper()
+        
+        try:
+            # Find the open signal for this symbol
+            open_signals = self.orchestrator.signal_logger.get_open_signals()
+            signal_to_close = None
+            
+            for sig in open_signals:
+                if sig.get('symbol') == symbol:
+                    signal_to_close = sig
+                    break
+            
+            if not signal_to_close:
+                await update.message.reply_text(f"No active trade found for {symbol}.")
+                return
+            
+            # Fetch current price
+            prices = await self.orchestrator._fetch_live_prices([symbol])
+            current_price = prices.get(symbol)
+            
+            if not current_price:
+                await update.message.reply_text(f"Could not fetch current price for {symbol}.")
+                return
+            
+            # Calculate P&L
+            direction = signal_to_close.get('direction')
+            entry = signal_to_close.get('entry')
+            position_size = signal_to_close.get('position_size', 0)
+            signal_id = signal_to_close.get('signal_id')
+            
+            if direction == 'BUY':
+                pnl_percent = ((current_price - entry) / entry) * 100
+            else:
+                pnl_percent = ((entry - current_price) / entry) * 100
+            
+            is_win = pnl_percent > 0
+            result = 'win' if pnl_percent > 0.1 else 'loss' if pnl_percent < -0.1 else 'breakeven'
+            
+            # Close the signal
+            self.orchestrator.signal_logger.close_signal(
+                signal_id,
+                current_price,
+                result,
+                hit_tp=False,
+                hit_sl=False
+            )
+            
+            # Close in risk engine
+            self.orchestrator.risk_engine.close_position(symbol, current_price, is_win=is_win)
+            
+            pnl_amount = position_size * (pnl_percent / 100)
+            
+            # Format response
+            if pnl_percent >= 0:
+                pnl_emoji = "🟢"
+                pnl_sign = "+"
+                result_text = "PROFIT" if pnl_percent > 0.1 else "BREAKEVEN"
+            else:
+                pnl_emoji = "🔴"
+                pnl_sign = ""
+                result_text = "LOSS"
+            
+            message = f"""
+══════════════════════════════
+✅ <b>TRADE CLOSED MANUALLY</b>
+══════════════════════════════
+
+💎 <b>{symbol}</b>
+📈 Direction: <b>{'LONG' if direction == 'BUY' else 'SHORT'}</b>
+
+──────────────────────────────
+📊 <b>RESULT: {result_text}</b>
+──────────────────────────────
+▫️ Entry: <code>{entry:.8f}</code>
+✅ Exit:  <code>{current_price:.8f}</code>
+
+{pnl_emoji} P&L: <b>{pnl_sign}{pnl_percent:.2f}%</b>
+💵 Amount: <code>{pnl_sign}${abs(pnl_amount):.2f}</code>
+
+══════════════════════════════
+"""
+            await update.message.reply_text(message, parse_mode="HTML")
+            
+        except Exception as e:
+            logger.error(f"Error closing trade for {symbol}: {e}")
             await update.message.reply_text(f"Error: {e}")
 
 
