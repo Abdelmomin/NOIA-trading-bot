@@ -1,0 +1,36 @@
+[
+  {
+    "signal_id": "POWERUSDT_20260225_023302",
+    "symbol": "POWERUSDT",
+    "direction": "BUY",
+    "entry": 0.69403,
+    "sl": 0.67909107,
+    "tp": 0.71892821,
+    "opened_at": "2026-02-25T02:33:02.448975",
+    "closed_at": null,
+    "exit_price": null,
+    "result": "open",
+    "pnl_percent": null,
+    "hit_tp": false,
+    "hit_sl": false,
+    "max_favorable": null,
+    "max_adverse": null
+  },
+  {
+    "signal_id": "ENSOUSDT_20260225_023304",
+    "symbol": "ENSOUSDT",
+    "direction": "SELL",
+    "entry": 2.7629,
+    "sl": 2.80153571,
+    "tp": 2.69850714,
+    "opened_at": "2026-02-25T02:33:04.762125",
+    "closed_at": null,
+    "exit_price": null,
+    "result": "open",
+    "pnl_percent": null,
+    "hit_tp": false,
+    "hit_sl": false,
+    "max_favorable": null,
+    "max_adverse": null
+  }
+]

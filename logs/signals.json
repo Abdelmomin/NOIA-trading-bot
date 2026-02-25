@@ -1,0 +1,134 @@
+[
+  {
+    "timestamp": "2026-02-25T02:33:02.447939",
+    "type": "signal",
+    "signal_id": "POWERUSDT_20260225_023302",
+    "signal": {
+      "symbol": "POWERUSDT",
+      "direction": "BUY",
+      "entry": 0.69403,
+      "sl": 0.67909107,
+      "tp": 0.71892821,
+      "confidence": 0.85,
+      "risk_percent": 0.015,
+      "reasoning": "[MomentumAgent] POWERUSDT: Bullish trend (EMA9 > EMA21 by 0.32%); Strong positive momentum (1.30%); RSI confirms momentum (53.3); Price above both EMAs | MTF: neutral trend, 100% aligned, HTF bias: neutral",
+      "agent_votes": {
+        "MomentumAgent": {
+          "action": "BUY",
+          "confidence": 0.75
+        },
+        "MeanReversionAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "BreakoutAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "VolumeSpikeAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "FundingRateBiasAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        }
+      },
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    "risk": {
+      "position_size": 10040.879768497465,
+      "suggested_leverage": 15,
+      "risk_amount": 150.0
+    },
+    "market_snapshot": {
+      "rsi_7": 55.127090350343586,
+      "rsi_14": 53.272820621091554,
+      "ema_fast": 0.6923708371966085,
+      "ema_slow": 0.6901861674977156,
+      "vwap": 0.6592795702761794,
+      "atr": 0.009959285714285702,
+      "atr_avg": 0.009776428571428556,
+      "volume_avg": 368813.65,
+      "volume_current": 515192.0,
+      "volume_spike": "False",
+      "volume_ratio": 1.3968897300845562,
+      "funding_rate": -0.00035563,
+      "trend": "BULLISH",
+      "support": 0.6419533333333334,
+      "resistance": 0.7330533333333333,
+      "current_price": 0.69403,
+      "high_24h": 0.77777,
+      "low_24h": 0.48163,
+      "momentum": 1.2960665547690284,
+      "volatility": 0.044529435310573684
+    }
+  },
+  {
+    "timestamp": "2026-02-25T02:33:04.750323",
+    "type": "signal",
+    "signal_id": "ENSOUSDT_20260225_023304",
+    "signal": {
+      "symbol": "ENSOUSDT",
+      "direction": "SELL",
+      "entry": 2.7629,
+      "sl": 2.80153571,
+      "tp": 2.69850714,
+      "confidence": 0.85,
+      "risk_percent": 0.015,
+      "reasoning": "[MomentumAgent] ENSOUSDT: Bearish trend (EMA9 < EMA21 by 0.15%); Strong negative momentum (-1.74%); RSI confirms weakness (43.1); Price below both EMAs | MTF: neutral trend, 100% aligned, HTF bias: neutral",
+      "agent_votes": {
+        "MomentumAgent": {
+          "action": "SELL",
+          "confidence": 0.75
+        },
+        "MeanReversionAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "BreakoutAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "VolumeSpikeAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "FundingRateBiasAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        }
+      },
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    "risk": {
+      "position_size": 3882.418622564474,
+      "suggested_leverage": 20,
+      "risk_amount": 150.0
+    },
+    "market_snapshot": {
+      "rsi_7": 34.33504474248889,
+      "rsi_14": 43.098487482042756,
+      "ema_fast": 2.7850949632321607,
+      "ema_slow": 2.7893694684387342,
+      "vwap": 2.7515363709752747,
+      "atr": 0.025757142857142905,
+      "atr_avg": 0.025503571428571452,
+      "volume_avg": 178257.895,
+      "volume_current": 141414.0,
+      "volume_spike": "False",
+      "volume_ratio": 0.7933112864369907,
+      "funding_rate": -9.436e-05,
+      "trend": "BEARISH",
+      "support": 2.6949333333333336,
+      "resistance": 2.8454333333333337,
+      "current_price": 2.7629,
+      "high_24h": 2.8872,
+      "low_24h": 2.6105,
+      "momentum": -1.7425939756036817,
+      "volatility": 0.02677449531145914
+    }
+  }
+]
