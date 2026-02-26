@@ -42,10 +42,13 @@ class MarketState:
         
         # Check if this candle already exists (update) or is new (append)
         if len(self.candles) > 0 and self.candles.iloc[-1]["timestamp"] == timestamp:
-            # Update existing candle
-            self.candles.iloc[-1] = candle_data
+            # Update existing candle (live update within same minute)
+            # Use loc with index to properly update the row
+            idx = self.candles.index[-1]
+            for key, value in candle_data.items():
+                self.candles.at[idx, key] = value
         else:
-            # Append new candle
+            # Append new candle - this means a new minute started
             new_row = pd.DataFrame([candle_data])
             self.candles = pd.concat([self.candles, new_row], ignore_index=True)
             
@@ -81,6 +84,8 @@ class MarketEngine:
         self.is_running: bool = False
         self.on_candle_update: Optional[Callable] = None
         self._reconnect_delay = 5
+        self._ws_message_count = 0  # Track WS messages received
+        self._candle_close_count = 0  # Track candle closes
     
     async def initialize(self):
         """Initialize the market engine."""
@@ -292,29 +297,54 @@ class MarketEngine:
         """Handle incoming WebSocket message."""
         try:
             data = json.loads(message)
+            self._ws_message_count += 1
             
+            # Log first raw message to see structure
+            if self._ws_message_count == 1:
+                logger.info(f"RAW WS MESSAGE: {message[:500]}")
+            
+            # Log every 1000 messages to confirm WS is working
+            if self._ws_message_count % 1000 == 0:
+                logger.info(f"WebSocket health: {self._ws_message_count} messages received, {self._candle_close_count} candles closed")
+            
+            # Handle both combined stream format (with "data" wrapper) and direct format
             if "data" in data:
+                # Combined stream format: {"stream": "...", "data": {...}}
                 stream_data = data["data"]
+            elif "e" in data:
+                # Direct stream format: {"e": "kline", "k": {...}, ...}
+                stream_data = data
+            else:
+                if self._ws_message_count <= 3:
+                    logger.warning(f"Unknown WS message format: {list(data.keys())}")
+                return
+            
+            if "k" in stream_data:  # Kline data
+                kline = stream_data["k"]
+                symbol = kline["s"]
+                is_closed = kline.get("x", False)
                 
-                if "k" in stream_data:  # Kline data
-                    kline = stream_data["k"]
-                    symbol = kline["s"]
+                # Debug: log first few messages
+                if self._ws_message_count <= 3:
+                    logger.info(f"WS kline [{symbol}]: x={is_closed}, interval={kline.get('i')}, close={kline.get('c')}")
+                
+                if symbol in self.market_states:
+                    candle_data = {
+                        "timestamp": kline["t"],
+                        "open": float(kline["o"]),
+                        "high": float(kline["h"]),
+                        "low": float(kline["l"]),
+                        "close": float(kline["c"]),
+                        "volume": float(kline["v"])
+                    }
                     
-                    if symbol in self.market_states:
-                        candle_data = {
-                            "timestamp": kline["t"],
-                            "open": float(kline["o"]),
-                            "high": float(kline["h"]),
-                            "low": float(kline["l"]),
-                            "close": float(kline["c"]),
-                            "volume": float(kline["v"])
-                        }
-                        
-                        self.market_states[symbol].update_candle(candle_data)
-                        
-                        # Trigger callback if candle is closed
-                        if kline["x"] and self.on_candle_update:
-                            await self.on_candle_update(symbol, self.market_states[symbol])
+                    self.market_states[symbol].update_candle(candle_data)
+                    
+                    # Trigger callback if candle is closed
+                    if is_closed and self.on_candle_update:
+                        self._candle_close_count += 1
+                        logger.info(f"[{symbol}] CANDLE CLOSED @ {candle_data['close']:.4f}, vol={candle_data['volume']:.0f}")
+                        await self.on_candle_update(symbol, self.market_states[symbol])
                             
         except json.JSONDecodeError as e:
             logger.error(f"Failed to parse WS message: {e}")

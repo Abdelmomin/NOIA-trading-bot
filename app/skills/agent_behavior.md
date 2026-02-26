@@ -49,8 +49,8 @@
 ## Overtrading Prevention
 
 ### Signal Frequency
-- Maximum 1 signal per symbol per hour
-- Maximum 5 total signals per hour
+- Signal cooldown: 3 minutes per symbol
+- Maximum 20 total signals per hour
 - Quality over quantity always
 
 ### Conflicting Signals

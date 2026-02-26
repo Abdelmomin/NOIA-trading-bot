@@ -144,7 +144,8 @@ class SignalLogger:
         }
         
         self._append_to_file(self.rejected_file, log_entry)
-        logger.info(f"Logged rejected signal: {rejection_reason}")
+        symbol_name = signal.symbol if signal else "unknown"
+        logger.info(f"REJECTED [{symbol_name}]: {rejection_reason}")
     
     def log_agent_votes(
         self,
@@ -232,6 +233,17 @@ class SignalLogger:
                     return signals[-count:]
         except Exception as e:
             logger.error(f"Failed to read signals: {e}")
+        return []
+    
+    def get_recent_rejected(self, count: int = 10) -> List[Dict]:
+        """Get recent rejected signals from log."""
+        try:
+            if os.path.exists(self.rejected_file):
+                with open(self.rejected_file, 'r') as f:
+                    entries = json.load(f)
+                    return entries[-count:]
+        except Exception as e:
+            logger.error(f"Failed to read rejected signals: {e}")
         return []
     
     def get_signal_stats(self) -> Dict:

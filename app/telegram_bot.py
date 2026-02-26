@@ -109,6 +109,7 @@ class TelegramBotHandler:
             self.application.add_handler(CommandHandler("mtf", self.cmd_mtf))
             self.application.add_handler(CommandHandler("active", self.cmd_active))
             self.application.add_handler(CommandHandler("close", self.cmd_close))
+            self.application.add_handler(CommandHandler("rejected", self.cmd_rejected))
             
             # Set bot commands menu
             await self.application.bot.set_my_commands([
@@ -120,6 +121,7 @@ class TelegramBotHandler:
                 BotCommand("risk", "Show risk management status"),
                 BotCommand("signals", "Show recent signals"),
                 BotCommand("active", "Show active/open trades"),
+                BotCommand("rejected", "Show recently rejected signals"),
                 BotCommand("close", "Close a trade (e.g., /close BTCUSDT)"),
                 BotCommand("market", "Get market data for a symbol"),
                 BotCommand("performance", "Show signal performance analytics"),
@@ -202,6 +204,7 @@ Use /help to see available commands.
 /analyze SYMBOL - Analyze a symbol (e.g., /analyze BTCUSDT)
 /mtf SYMBOL - Multi-timeframe analysis (e.g., /mtf BTCUSDT)
 /signals - Show recent signals
+/rejected - Show recently rejected signals
 /active - Show active/open trades with live P&L
 /performance - Show signal performance analytics
 
@@ -1064,6 +1067,102 @@ Proximity to Key Level: {mtf_analysis.key_level_proximity:.2f}%
             
         except Exception as e:
             logger.error(f"Error closing trade for {symbol}: {e}")
+            await update.message.reply_text(f"Error: {e}")
+    
+    async def cmd_rejected(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+        """Handle /rejected command - Show recently rejected signals."""
+        if not self._is_authorized(update):
+            await update.message.reply_text("Unauthorized access.")
+            return
+        
+        if not self.orchestrator:
+            await update.message.reply_text("Engine not connected.")
+            return
+        
+        try:
+            # Get count from args or default to 10
+            count = 10
+            if context.args:
+                try:
+                    count = min(int(context.args[0]), 20)  # Max 20
+                except ValueError:
+                    pass
+            
+            rejected_signals = self.orchestrator.signal_logger.get_recent_rejected(count)
+            
+            if not rejected_signals:
+                await update.message.reply_text("📭 No rejected signals found.")
+                return
+            
+            message = "══════════════════════════════\n"
+            message += "🚫 <b>RECENTLY REJECTED SIGNALS</b>\n"
+            message += f"══════════════════════════════\n"
+            message += f"Showing last <b>{len(rejected_signals)}</b> rejections\n"
+            
+            # Group by rejection reason for summary
+            reason_counts = {}
+            symbol_counts = {}
+            
+            for sig in rejected_signals:
+                reason = sig.get('rejection_reason', 'Unknown')
+                symbol = sig.get('symbol', 'Unknown')
+                
+                # Shorten common reasons
+                if 'Confidence' in reason:
+                    reason_key = 'Low Confidence'
+                elif 'Risk/Reward' in reason:
+                    reason_key = 'Low R:R'
+                elif 'Conflicting' in reason:
+                    reason_key = 'Conflicting Signals'
+                elif 'MTF' in reason:
+                    reason_key = 'MTF Filter'
+                elif 'No actionable' in reason:
+                    reason_key = 'No Signal'
+                else:
+                    reason_key = reason[:30]
+                
+                reason_counts[reason_key] = reason_counts.get(reason_key, 0) + 1
+                symbol_counts[symbol] = symbol_counts.get(symbol, 0) + 1
+            
+            # Summary by reason
+            message += "\n<b>📊 By Reason:</b>\n"
+            for reason, count in sorted(reason_counts.items(), key=lambda x: -x[1]):
+                message += f"  • {reason}: <b>{count}</b>\n"
+            
+            # Summary by symbol (top 5)
+            message += "\n<b>💰 By Symbol (Top 5):</b>\n"
+            for symbol, count in sorted(symbol_counts.items(), key=lambda x: -x[1])[:5]:
+                message += f"  • {symbol}: <b>{count}</b>\n"
+            
+            # Show last 5 detailed rejections
+            message += "\n<b>🕐 Recent Rejections:</b>\n"
+            message += "──────────────────────────────\n"
+            
+            for sig in rejected_signals[-5:]:
+                timestamp = sig.get('timestamp', 'N/A')
+                symbol = sig.get('symbol', 'N/A')
+                reason = sig.get('rejection_reason', 'Unknown')
+                agent_votes = sig.get('agent_votes', {})
+                
+                # Format time
+                time_str = timestamp[11:19] if len(timestamp) > 19 else timestamp
+                
+                # Get vote summary
+                buy_count = sum(1 for v in agent_votes.values() if v.get('action') == 'BUY')
+                sell_count = sum(1 for v in agent_votes.values() if v.get('action') == 'SELL')
+                hold_count = sum(1 for v in agent_votes.values() if v.get('action') == 'HOLD')
+                
+                message += f"\n⏰ {time_str} | <b>{symbol}</b>\n"
+                message += f"❌ {html.escape(reason[:50])}\n"
+                message += f"🤖 Votes: 🟢{buy_count} 🔴{sell_count} ⚪{hold_count}\n"
+            
+            message += "\n══════════════════════════════\n"
+            message += "<i>Use /rejected 20 to see more</i>"
+            
+            await update.message.reply_text(message, parse_mode="HTML")
+            
+        except Exception as e:
+            logger.error(f"Error getting rejected signals: {e}")
             await update.message.reply_text(f"Error: {e}")
 
 

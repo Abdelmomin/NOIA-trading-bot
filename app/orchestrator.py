@@ -77,11 +77,13 @@ class SignalEngineOrchestrator:
         self.last_signal_time: Dict[str, float] = {}
         self.mtf_cache: Dict[str, MTFAnalysis] = {}  # Cache MTF analysis
         
-        # Signal cooldown from skill rules
+        # Signal cooldown from skill rules (reduced for more active scanning)
         if self.skill_loader.agent_behavior:
             self.signal_cooldown = self.skill_loader.agent_behavior.signal_cooldown_minutes * 60
+            logger.info(f"Signal cooldown set to {self.skill_loader.agent_behavior.signal_cooldown_minutes} minutes from skill rules")
         else:
-            self.signal_cooldown = 3600  # 1 hour between signals per symbol
+            self.signal_cooldown = 180  # 3 minutes between signals per symbol
+            logger.info("Using default 3 minute signal cooldown")
         
         # MTF analysis settings
         self.use_mtf_filter = True  # Enable/disable MTF filtering
@@ -105,6 +107,14 @@ class SignalEngineOrchestrator:
             logger.warning(f"Failed to initialize Telegram bot: {e}")
         
         self.is_running = True
+        
+        # Send startup notification to Telegram
+        try:
+            symbols_count = len(self.market_engine.top_symbols)
+            await self.telegram_sender.send_startup_notification(symbols_count)
+            logger.info("Startup notification sent to Telegram")
+        except Exception as e:
+            logger.warning(f"Failed to send startup notification: {e}")
         
         # Start background tasks
         tasks = [
@@ -158,6 +168,7 @@ class SignalEngineOrchestrator:
         
         # Check signal cooldown
         if not self._can_signal(symbol):
+            logger.debug(f"[{symbol}] Skipping - in cooldown")
             return
         
         # Calculate indicators
@@ -167,16 +178,24 @@ class SignalEngineOrchestrator:
         )
         
         if not indicators:
+            logger.debug(f"[{symbol}] Skipping - no indicators calculated")
             return
+        
+        logger.debug(f"[{symbol}] Analyzing - RSI: {indicators.get('rsi_14', 0):.1f}, Price: {indicators.get('current_price', 0):.2f}")
         
         # Get signals from all agents
         agent_signals: List[AgentSignal] = []
+        agent_debug = []
         for agent in self.agents:
             try:
                 signal = agent.analyze(symbol, indicators)
                 agent_signals.append(signal)
+                # Debug logging for agent decisions
+                agent_debug.append(f"{agent.name[:3]}:{signal.action[0]}({signal.confidence:.2f})")
             except Exception as e:
                 logger.error(f"Agent {agent.name} error: {e}")
+        
+        logger.debug(f"[{symbol}] Agents: {' | '.join(agent_debug)}")
         
         # Meta decision
         final_signal = self.meta_agent.make_decision(
@@ -284,6 +303,8 @@ class SignalEngineOrchestrator:
         # Signal approved!
         approved_signal = risk_result.adjusted_signal or signal
         
+        logger.info(f"✅ SIGNAL APPROVED: {approved_signal.symbol} {approved_signal.direction} @ {approved_signal.entry}")
+        
         # Log the signal with timeframe
         self.signal_logger.log_signal(
             approved_signal, 
@@ -303,11 +324,19 @@ class SignalEngineOrchestrator:
         self._record_signal_time(approved_signal.symbol)
         
         # Send to Telegram with timeframe
-        await self.telegram_sender.send_signal(
-            approved_signal, 
-            risk_result,
-            timeframe=CANDLE_TIMEFRAME
-        )
+        logger.info(f"📤 Sending signal to Telegram for {approved_signal.symbol}...")
+        try:
+            telegram_sent = await self.telegram_sender.send_signal(
+                approved_signal, 
+                risk_result,
+                timeframe=CANDLE_TIMEFRAME
+            )
+            if telegram_sent:
+                logger.info(f"✅ Telegram notification sent for {approved_signal.symbol}")
+            else:
+                logger.warning(f"⚠️ Telegram notification FAILED for {approved_signal.symbol}")
+        except Exception as e:
+            logger.error(f"❌ Telegram send error: {e}")
         
         logger.info(
             f"SIGNAL: {approved_signal.symbol} {approved_signal.direction} "
@@ -316,17 +345,48 @@ class SignalEngineOrchestrator:
     
     async def _run_analysis_loop(self):
         """Run periodic full analysis of all symbols."""
+        analysis_count = 0
+        last_prices = {}  # Track last seen prices
+        
         while self.is_running:
             try:
-                # Every 5 minutes, do a full scan
-                await asyncio.sleep(300)
+                # Every 60 seconds, do a full scan
+                await asyncio.sleep(60)
                 
-                logger.debug("Running full market scan...")
+                analysis_count += 1
+                states = self.market_engine.get_all_market_states()
+                logger.info(f"[Scan #{analysis_count}] Running full market scan on {len(states)} symbols...")
                 
-                for symbol, state in self.market_engine.get_all_market_states().items():
+                valid_count = 0
+                price_changes = 0
+                
+                for symbol, state in states.items():
                     if state.candles is not None and len(state.candles) >= 50:
+                        valid_count += 1
+                        
+                        # Get current price from latest candle
+                        current_price = float(state.candles.iloc[-1]["close"])
+                        last_price = last_prices.get(symbol, current_price)
+                        
+                        # Check if price changed
+                        if current_price != last_price:
+                            price_changes += 1
+                        
+                        last_prices[symbol] = current_price
+                        
+                        # Log first symbol's data each scan
+                        if valid_count == 1:
+                            last_candle = state.candles.iloc[-1]
+                            logger.info(
+                                f"[{symbol}] Price: {current_price:.2f} (was {last_price:.2f}), "
+                                f"Volume: {last_candle['volume']:.0f}, "
+                                f"Last update: {state.last_update}"
+                            )
+                        
                         await self.analyze_symbol(symbol, state)
-                        await asyncio.sleep(0.1)  # Rate limiting
+                        await asyncio.sleep(0.1)
+                
+                logger.info(f"[Scan #{analysis_count}] Analyzed {valid_count} symbols, {price_changes} had price changes")
                         
             except Exception as e:
                 logger.error(f"Error in analysis loop: {e}")
@@ -515,8 +575,9 @@ class SignalEngineOrchestrator:
         try:
             url = f"{BINANCE_REST_URL}/fapi/v1/ticker/price"
             
-            async with aiohttp.ClientSession() as session:
-                async with session.get(url, timeout=5) as response:
+            timeout = aiohttp.ClientTimeout(total=10)
+            async with aiohttp.ClientSession(timeout=timeout) as session:
+                async with session.get(url) as response:
                     if response.status == 200:
                         data = await response.json()
                         
@@ -524,6 +585,12 @@ class SignalEngineOrchestrator:
                             symbol = item["symbol"]
                             if symbol in symbols:
                                 prices[symbol] = float(item["price"])
+                    else:
+                        logger.debug(f"Price fetch returned status {response.status}")
+        except asyncio.TimeoutError:
+            logger.debug("Price fetch timeout - will retry next cycle")
+        except aiohttp.ClientError as e:
+            logger.debug(f"Price fetch network error: {e}")
         except Exception as e:
             logger.error(f"Error fetching live prices: {e}")
         

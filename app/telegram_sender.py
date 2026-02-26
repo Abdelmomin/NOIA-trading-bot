@@ -30,6 +30,9 @@ class TelegramSignalSender:
         
         if self.bot_token:
             self.bot = Bot(token=self.bot_token)
+            logger.info(f"Telegram sender initialized with chat_id: {self.chat_id}")
+        else:
+            logger.warning("Telegram sender: No bot token configured!")
     
     async def send_signal(
         self,
@@ -48,22 +51,32 @@ class TelegramSignalSender:
         Returns:
             True if sent successfully
         """
-        if not self.bot or not self.chat_id:
-            logger.warning("Telegram not configured, skipping signal send")
+        if not self.bot:
+            logger.error("Cannot send signal - Telegram bot not initialized (no token?)")
+            return False
+        
+        if not self.chat_id:
+            logger.error("Cannot send signal - TELEGRAM_CHAT_ID not configured in .env")
             return False
         
         message = self._format_signal_message(signal, risk_result, timeframe)
         
         try:
+            logger.info(f"📤 SENDING AUTOMATIC SIGNAL to Telegram chat {self.chat_id}")
+            logger.info(f"   Symbol: {signal.symbol} | Direction: {signal.direction} | Confidence: {signal.confidence:.0%}")
+            
             await self.bot.send_message(
                 chat_id=self.chat_id,
                 text=message,
                 parse_mode="HTML"
             )
-            logger.info(f"Signal sent for {signal.symbol}")
+            logger.info(f"✅ SIGNAL SENT SUCCESSFULLY for {signal.symbol} - Check your Telegram!")
             return True
         except TelegramError as e:
-            logger.error(f"Failed to send signal: {e}")
+            logger.error(f"❌ TELEGRAM ERROR sending signal: {e}")
+            return False
+        except Exception as e:
+            logger.error(f"❌ UNEXPECTED ERROR sending to Telegram: {e}")
             return False
     
     def _format_signal_message(
@@ -179,6 +192,7 @@ class TelegramSignalSender:
     ) -> bool:
         """Send TP hit notification."""
         if not self.bot or not self.chat_id:
+            logger.error("Cannot send TP notification - Telegram not configured")
             return False
         
         pnl_amount = position_size * (pnl_percent / 100) if position_size > 0 else 0
@@ -210,14 +224,16 @@ class TelegramSignalSender:
 """
         
         try:
+            logger.info(f"📤 SENDING TP HIT notification for {symbol}")
             await self.bot.send_message(
                 chat_id=self.chat_id,
                 text=message.strip(),
                 parse_mode="HTML"
             )
+            logger.info(f"✅ TP HIT notification sent for {symbol}")
             return True
         except TelegramError as e:
-            logger.error(f"Failed to send TP hit notification: {e}")
+            logger.error(f"❌ Failed to send TP hit notification: {e}")
             return False
     
     async def send_sl_hit(
@@ -232,6 +248,7 @@ class TelegramSignalSender:
     ) -> bool:
         """Send SL hit notification."""
         if not self.bot or not self.chat_id:
+            logger.error("Cannot send SL notification - Telegram not configured")
             return False
         
         pnl_amount = position_size * (pnl_percent / 100) if position_size > 0 else 0
@@ -263,14 +280,16 @@ class TelegramSignalSender:
 """
         
         try:
+            logger.info(f"📤 SENDING SL HIT notification for {symbol}")
             await self.bot.send_message(
                 chat_id=self.chat_id,
                 text=message.strip(),
                 parse_mode="HTML"
             )
+            logger.info(f"✅ SL HIT notification sent for {symbol}")
             return True
         except TelegramError as e:
-            logger.error(f"Failed to send SL hit notification: {e}")
+            logger.error(f"❌ Failed to send SL hit notification: {e}")
             return False
     
     async def send_trade_update(
@@ -402,4 +421,52 @@ Progress to TP:
             return True
         except TelegramError as e:
             logger.error(f"Failed to send error alert: {e}")
+            return False
+    
+    async def send_startup_notification(self, symbols_count: int = 0) -> bool:
+        """Send notification when the bot starts up."""
+        if not self.bot or not self.chat_id:
+            logger.warning("Cannot send startup notification - bot not configured")
+            return False
+        
+        current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        
+        message = f"""
+{'═' * 35}
+🚀 <b>SIGNAL ENGINE STARTED</b> 🚀
+{'═' * 35}
+
+✅ <b>Bot is now ONLINE and monitoring markets</b>
+
+📊 Tracking: <b>{symbols_count}</b> symbols
+⏱ Timeframe: <b>{CANDLE_TIMEFRAME.upper()}</b>
+🎯 Min Confidence: <b>70%</b>
+⚖️ Min R:R: <b>1.5</b>
+
+{'─' * 35}
+<b>AUTOMATIC NOTIFICATIONS:</b>
+• 📈 New signals will appear automatically
+• 🎯 TP hits will be notified instantly
+• 🛑 SL hits will be notified instantly
+
+<b>NO COMMANDS NEEDED</b> - Just wait for signals!
+{'─' * 35}
+
+<i>Use /help to see available commands</i>
+<i>Use /status to check engine status</i>
+
+⏰ Started: {current_time}
+{'═' * 35}
+"""
+        
+        try:
+            await self.bot.send_message(
+                chat_id=self.chat_id,
+                text=message.strip(),
+                parse_mode="HTML"
+            )
+            logger.info("Startup notification sent successfully")
+            return True
+        except TelegramError as e:
+            logger.error(f"Failed to send startup notification: {e}")
             return False

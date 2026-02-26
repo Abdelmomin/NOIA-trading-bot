@@ -246,17 +246,22 @@ class SkillLoader:
         if behavior.agent_agreement_threshold > 1:
             behavior.agent_agreement_threshold /= 100
         
+        # Parse signal cooldown in minutes directly
         behavior.signal_cooldown_minutes = self._extract_int(
-            content, r'(\d+)\s*(?:signal)?\s*per.*?hour', 60
+            content, r'(?:signal\s*)?cooldown[:\s]*(\d+)\s*minute', 3
         )
-        # Convert signals per hour to cooldown minutes
-        if behavior.signal_cooldown_minutes > 0:
-            behavior.signal_cooldown_minutes = 60 // behavior.signal_cooldown_minutes
-        else:
-            behavior.signal_cooldown_minutes = 60
+        
+        # If not found, try parsing signals per hour format
+        if behavior.signal_cooldown_minutes == 3:  # default value
+            signals_per_hour = self._extract_int(
+                content, r'(\d+)\s*(?:total)?\s*signals?\s*per\s*hour', 20
+            )
+            # Convert to minimum cooldown between signals
+            if signals_per_hour > 0:
+                behavior.max_signals_per_hour = signals_per_hour
         
         behavior.max_signals_per_hour = self._extract_int(
-            content, r'(?:maximum|max)\s*(\d+)\s*(?:total)?\s*signals?\s*per\s*hour', 5
+            content, r'(?:maximum|max)\s*(\d+)\s*(?:total)?\s*signals?\s*per\s*hour', 20
         )
         
         behavior.high_confidence_threshold = self._extract_number(
