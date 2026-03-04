@@ -5,7 +5,7 @@ Formats signals with all required information.
 
 import asyncio
 import logging
-from typing import Optional
+from typing import Dict, Optional
 from datetime import datetime
 
 from telegram import Bot
@@ -27,6 +27,9 @@ class TelegramSignalSender:
         self.bot_token = bot_token or TELEGRAM_BOT_TOKEN
         self.chat_id = chat_id or TELEGRAM_CHAT_ID
         self.bot: Optional[Bot] = None
+        
+        # Track message IDs: symbol -> telegram message_id (for reply threading)
+        self.signal_message_ids: Dict[str, int] = {}
         
         if self.bot_token:
             self.bot = Bot(token=self.bot_token)
@@ -65,12 +68,16 @@ class TelegramSignalSender:
             logger.info(f"📤 SENDING AUTOMATIC SIGNAL to Telegram chat {self.chat_id}")
             logger.info(f"   Symbol: {signal.symbol} | Direction: {signal.direction} | Confidence: {signal.confidence:.0%}")
             
-            await self.bot.send_message(
+            sent_message = await self.bot.send_message(
                 chat_id=self.chat_id,
                 text=message,
                 parse_mode="HTML"
             )
-            logger.info(f"✅ SIGNAL SENT SUCCESSFULLY for {signal.symbol} - Check your Telegram!")
+            
+            # Store message_id so TP/SL notifications can reply to this message
+            self.signal_message_ids[signal.symbol] = sent_message.message_id
+            
+            logger.info(f"✅ SIGNAL SENT SUCCESSFULLY for {signal.symbol} (msg_id: {sent_message.message_id}) - Check your Telegram!")
             return True
         except TelegramError as e:
             logger.error(f"❌ TELEGRAM ERROR sending signal: {e}")
@@ -225,12 +232,17 @@ class TelegramSignalSender:
         
         try:
             logger.info(f"📤 SENDING TP HIT notification for {symbol}")
+            
+            # Reply to the original signal message if available
+            reply_to = self.signal_message_ids.pop(symbol, None)
+            
             await self.bot.send_message(
                 chat_id=self.chat_id,
                 text=message.strip(),
-                parse_mode="HTML"
+                parse_mode="HTML",
+                reply_to_message_id=reply_to
             )
-            logger.info(f"✅ TP HIT notification sent for {symbol}")
+            logger.info(f"✅ TP HIT notification sent for {symbol} (reply_to: {reply_to})")
             return True
         except TelegramError as e:
             logger.error(f"❌ Failed to send TP hit notification: {e}")
@@ -281,12 +293,17 @@ class TelegramSignalSender:
         
         try:
             logger.info(f"📤 SENDING SL HIT notification for {symbol}")
+            
+            # Reply to the original signal message if available
+            reply_to = self.signal_message_ids.pop(symbol, None)
+            
             await self.bot.send_message(
                 chat_id=self.chat_id,
                 text=message.strip(),
-                parse_mode="HTML"
+                parse_mode="HTML",
+                reply_to_message_id=reply_to
             )
-            logger.info(f"✅ SL HIT notification sent for {symbol}")
+            logger.info(f"✅ SL HIT notification sent for {symbol} (reply_to: {reply_to})")
             return True
         except TelegramError as e:
             logger.error(f"❌ Failed to send SL hit notification: {e}")

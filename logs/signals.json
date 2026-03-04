@@ -2073,5 +2073,1144 @@
       "momentum": -0.3276095797559784,
       "volatility": 0.0066060868917122
     }
+  },
+  {
+    "timestamp": "2026-03-04T18:25:04.630129",
+    "type": "signal",
+    "signal_id": "SOLUSDT_20260304_182504",
+    "signal": {
+      "symbol": "SOLUSDT",
+      "direction": "SELL",
+      "entry": 90.88,
+      "sl": 91.26678571,
+      "tp": 90.23535714,
+      "confidence": 0.85,
+      "risk_percent": 0.02,
+      "reasoning": "[MomentumAgent] SOLUSDT: Bearish trend (EMA9 < EMA21 by 0.25%); Strong negative momentum (-1.13%); RSI confirms weakness (33.5); Price below both EMAs | MTF: neutral trend, 100% aligned, HTF bias: neutral",
+      "agent_votes": {
+        "MomentumAgent": {
+          "action": "SELL",
+          "confidence": 0.75
+        },
+        "MeanReversionAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "BreakoutAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "VolumeSpikeAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "FundingRateBiasAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        }
+      },
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    "timeframe": "1m",
+    "risk": {
+      "position_size": 517.0821848614858,
+      "suggested_leverage": 20,
+      "risk_amount": 200.0
+    },
+    "market_snapshot": {
+      "rsi_7": 28.288068434612697,
+      "rsi_14": 33.47030220516534,
+      "ema_fast": 91.19684866575261,
+      "ema_slow": 91.4295805526358,
+      "vwap": 90.68489796458098,
+      "atr": 0.25785714285714384,
+      "atr_avg": 0.22928571428571434,
+      "volume_avg": 51336.56449999999,
+      "volume_current": 32672.9,
+      "volume_spike": "False",
+      "volume_ratio": 0.6364450040282693,
+      "funding_rate": -3.124e-05,
+      "trend": "BEARISH",
+      "support": 90.23666666666665,
+      "resistance": 91.85666666666665,
+      "current_price": 90.88,
+      "high_24h": 93.12,
+      "low_24h": 88.66,
+      "momentum": -1.1314186248912166,
+      "volatility": 0.008691968498997943
+    }
+  },
+  {
+    "timestamp": "2026-03-04T18:25:07.456841",
+    "type": "signal",
+    "signal_id": "XAGUSDT_20260304_182507",
+    "signal": {
+      "symbol": "XAGUSDT",
+      "direction": "SELL",
+      "entry": 83.39,
+      "sl": 83.63964286,
+      "tp": 82.97392857,
+      "confidence": 0.95,
+      "risk_percent": 0.02,
+      "reasoning": "[VolumeSpikeAgent] XAGUSDT: Volume spike detected (5.1x avg); Bearish price action (-0.52%); Price below VWAP - selling pressure; RSI has room (39.5); Extreme volume (5.1x) - high conviction | MTF: neutral trend, 100% aligned, HTF bias: neutral",
+      "agent_votes": {
+        "MomentumAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "MeanReversionAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "BreakoutAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "VolumeSpikeAgent": {
+          "action": "SELL",
+          "confidence": 0.8
+        },
+        "FundingRateBiasAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        }
+      },
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    "timeframe": "1m",
+    "risk": {
+      "position_size": 801.1444829625988,
+      "suggested_leverage": 20,
+      "risk_amount": 200.0
+    },
+    "market_snapshot": {
+      "rsi_7": 34.3204098319884,
+      "rsi_14": 39.530671777242596,
+      "ema_fast": 83.57395589380992,
+      "ema_slow": 83.65554508273515,
+      "vwap": 84.92927413286043,
+      "atr": 0.16642857142857131,
+      "atr_avg": 0.14464285714285754,
+      "volume_avg": 12822.19075,
+      "volume_current": 65698.694,
+      "volume_spike": "True",
+      "volume_ratio": 5.123827533138204,
+      "funding_rate": 0.0,
+      "trend": "NEUTRAL",
+      "support": 82.91666666666666,
+      "resistance": 83.99666666666666,
+      "current_price": 83.39,
+      "high_24h": 86.75,
+      "low_24h": 83.05,
+      "momentum": -0.5248717642848596,
+      "volatility": 0.006820925184459125
+    }
+  },
+  {
+    "timestamp": "2026-03-04T18:26:02.355063",
+    "type": "signal",
+    "signal_id": "XRPUSDT_20260304_182602",
+    "signal": {
+      "symbol": "XRPUSDT",
+      "direction": "SELL",
+      "entry": 1.4377,
+      "sl": 1.4431,
+      "tp": 1.4287,
+      "confidence": 0.85,
+      "risk_percent": 0.02,
+      "reasoning": "[MomentumAgent] XRPUSDT: Bearish trend (EMA9 < EMA21 by 0.27%); Strong negative momentum (-1.05%); RSI confirms weakness (35.1); Price below both EMAs | MTF: neutral trend, 100% aligned, HTF bias: neutral",
+      "agent_votes": {
+        "MomentumAgent": {
+          "action": "SELL",
+          "confidence": 0.75
+        },
+        "MeanReversionAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "BreakoutAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "VolumeSpikeAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "FundingRateBiasAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        }
+      },
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    "timeframe": "1m",
+    "risk": {
+      "position_size": 37037.03703703655,
+      "suggested_leverage": 20,
+      "risk_amount": 200.0
+    },
+    "market_snapshot": {
+      "rsi_7": 33.13232332705903,
+      "rsi_14": 35.08970660822688,
+      "ema_fast": 1.4397504619273573,
+      "ema_slow": 1.443667814199312,
+      "vwap": 1.4220884932960465,
+      "atr": 0.0036,
+      "atr_avg": 0.0032321428571428818,
+      "volume_avg": 969845.15,
+      "volume_current": 793910.6,
+      "volume_spike": "False",
+      "volume_ratio": 0.818595215947618,
+      "funding_rate": 7.638e-05,
+      "trend": "BEARISH",
+      "support": 1.4301000000000001,
+      "resistance": 1.4503000000000001,
+      "current_price": 1.4377,
+      "high_24h": 1.4721,
+      "low_24h": 1.3817,
+      "momentum": -1.0529938059187949,
+      "volatility": 0.009060168168395994
+    }
+  },
+  {
+    "timestamp": "2026-03-04T18:35:06.213748",
+    "type": "signal",
+    "signal_id": "DOGEUSDT_20260304_183506",
+    "signal": {
+      "symbol": "DOGEUSDT",
+      "direction": "BUY",
+      "entry": 0.10152,
+      "sl": 0.10100893,
+      "tp": 0.10237179,
+      "confidence": 0.9,
+      "risk_percent": 0.02,
+      "reasoning": "[MomentumAgent] DOGEUSDT: Bullish trend (EMA9 > EMA21 by 0.23%); Strong positive momentum (1.22%); RSI confirms momentum (65.6); Price above both EMAs | MTF: neutral trend, 100% aligned, HTF bias: neutral",
+      "agent_votes": {
+        "MomentumAgent": {
+          "action": "BUY",
+          "confidence": 0.75
+        },
+        "MeanReversionAgent": {
+          "action": "HOLD",
+          "confidence": 0.4
+        },
+        "BreakoutAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "VolumeSpikeAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "FundingRateBiasAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        }
+      },
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    "timeframe": "1m",
+    "risk": {
+      "position_size": 391335.824838083,
+      "suggested_leverage": 20,
+      "risk_amount": 200.0
+    },
+    "market_snapshot": {
+      "rsi_7": 76.44360833053636,
+      "rsi_14": 65.6113907807366,
+      "ema_fast": 0.10102025940021354,
+      "ema_slow": 0.10078888400690736,
+      "vwap": 0.09584468286421001,
+      "atr": 0.0003407142857142865,
+      "atr_avg": 0.0004232142857142857,
+      "volume_avg": 18826555.25,
+      "volume_current": 13665587.0,
+      "volume_spike": "False",
+      "volume_ratio": 0.7258676278550745,
+      "funding_rate": 0.0001,
+      "trend": "BULLISH",
+      "support": 0.09908333333333331,
+      "resistance": 0.10317333333333331,
+      "current_price": 0.10152,
+      "high_24h": 0.10239,
+      "low_24h": 0.09144,
+      "momentum": 1.2163509471585232,
+      "volatility": 0.01663886405279035
+    }
+  },
+  {
+    "timestamp": "2026-03-04T18:35:50.324848",
+    "type": "signal",
+    "signal_id": "RIVERUSDT_20260304_183550",
+    "signal": {
+      "symbol": "RIVERUSDT",
+      "direction": "SELL",
+      "entry": 17.07,
+      "sl": 17.20842857,
+      "tp": 16.83928571,
+      "confidence": 0.8,
+      "risk_percent": 0.02,
+      "reasoning": "[VolumeSpikeAgent] RIVERUSDT: Volume spike detected (2.7x avg); Bearish price action (-0.88%); Price below VWAP - selling pressure; RSI has room (42.9) | MTF: neutral trend, 100% aligned, HTF bias: neutral",
+      "agent_votes": {
+        "MomentumAgent": {
+          "action": "HOLD",
+          "confidence": 0.25
+        },
+        "MeanReversionAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "BreakoutAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "VolumeSpikeAgent": {
+          "action": "SELL",
+          "confidence": 0.7
+        },
+        "FundingRateBiasAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        }
+      },
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    "timeframe": "1m",
+    "risk": {
+      "position_size": 1444.7884566025793,
+      "suggested_leverage": 20,
+      "risk_amount": 200.0
+    },
+    "market_snapshot": {
+      "rsi_7": 31.75199370866443,
+      "rsi_14": 42.86129114686183,
+      "ema_fast": 17.210607369683547,
+      "ema_slow": 17.180755262011868,
+      "vwap": 17.28349455633908,
+      "atr": 0.09228571428571389,
+      "atr_avg": 0.0891428571428566,
+      "volume_avg": 9833.439999999999,
+      "volume_current": 26322.3,
+      "volume_spike": "True",
+      "volume_ratio": 2.6768150311589842,
+      "funding_rate": 5e-05,
+      "trend": "BULLISH",
+      "support": 16.866666666666667,
+      "resistance": 17.310666666666666,
+      "current_price": 17.07,
+      "high_24h": 18.445,
+      "low_24h": 16.398,
+      "momentum": -0.8825920334455987,
+      "volatility": 0.01699156562929516
+    }
+  },
+  {
+    "timestamp": "2026-03-04T18:37:01.491091",
+    "type": "signal",
+    "signal_id": "PHAUSDT_20260304_183701",
+    "signal": {
+      "symbol": "PHAUSDT",
+      "direction": "BUY",
+      "entry": 0.04837,
+      "sl": 0.04767357,
+      "tp": 0.0496081,
+      "confidence": 0.908,
+      "risk_percent": 0.02,
+      "reasoning": "[VolumeSpikeAgent] PHAUSDT: Volume spike detected (2.3x avg); Bullish price action (+2.76%); Price above VWAP - buying pressure; Volume aligns with trend; RSI has room (62.7) | [MomentumAgent] PHAUSDT: Bullish trend (EMA9 > EMA21 by 0.73%); Strong positive momentum (2.76%); RSI confirms momentum (62.7); Price above both EMAs | [FundingRateBiasAgent] PHAUSDT: Funding rate: -0.1305%; Extreme negative funding - shorts crowded; Momentum turning positive; Volume confirms potential reversal; Trend alignment; Contrarian LONG: Funding imbalance | MTF: neutral trend, 100% aligned, HTF bias: neutral",
+      "agent_votes": {
+        "MomentumAgent": {
+          "action": "BUY",
+          "confidence": 0.75
+        },
+        "MeanReversionAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "BreakoutAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "VolumeSpikeAgent": {
+          "action": "BUY",
+          "confidence": 0.85
+        },
+        "FundingRateBiasAgent": {
+          "action": "BUY",
+          "confidence": 0.7
+        }
+      },
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    "timeframe": "1m",
+    "risk": {
+      "position_size": 287178.898094566,
+      "suggested_leverage": 20,
+      "risk_amount": 200.0
+    },
+    "market_snapshot": {
+      "rsi_7": 67.52902822306442,
+      "rsi_14": 62.72941862330963,
+      "ema_fast": 0.04793939653500662,
+      "ema_slow": 0.04759351829224689,
+      "vwap": 0.04618982974618462,
+      "atr": 0.0004642857142857147,
+      "atr_avg": 0.0004210714285714294,
+      "volume_avg": 5058268.95,
+      "volume_current": 11453251.0,
+      "volume_spike": "True",
+      "volume_ratio": 2.2642629550174473,
+      "funding_rate": -0.00130543,
+      "trend": "BULLISH",
+      "support": 0.04663333333333334,
+      "resistance": 0.04972333333333334,
+      "current_price": 0.04837,
+      "high_24h": 0.05287,
+      "low_24h": 0.04007,
+      "momentum": 2.761844062035272,
+      "volatility": 0.028544559258571356
+    }
+  },
+  {
+    "timestamp": "2026-03-04T18:40:03.783671",
+    "type": "signal",
+    "signal_id": "POWERUSDT_20260304_184003",
+    "signal": {
+      "symbol": "POWERUSDT",
+      "direction": "BUY",
+      "entry": 0.17168,
+      "sl": 0.17015214,
+      "tp": 0.17422643,
+      "confidence": 0.85,
+      "risk_percent": 0.02,
+      "reasoning": "[MomentumAgent] POWERUSDT: Bullish trend (EMA9 > EMA21 by 0.14%); Strong positive momentum (1.53%); RSI confirms momentum (60.2); Price above both EMAs | MTF: neutral trend, 100% aligned, HTF bias: neutral",
+      "agent_votes": {
+        "MomentumAgent": {
+          "action": "BUY",
+          "confidence": 0.75
+        },
+        "MeanReversionAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "BreakoutAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "VolumeSpikeAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "FundingRateBiasAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        }
+      },
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    "timeframe": "1m",
+    "risk": {
+      "position_size": 130902.04599897965,
+      "suggested_leverage": 20,
+      "risk_amount": 200.0
+    },
+    "market_snapshot": {
+      "rsi_7": 73.54172647616562,
+      "rsi_14": 60.21959235040629,
+      "ema_fast": 0.17072571594665958,
+      "ema_slow": 0.17049066360871812,
+      "vwap": 0.17333779624217563,
+      "atr": 0.00101857142857143,
+      "atr_avg": 0.0012517857142857172,
+      "volume_avg": 969245.2,
+      "volume_current": 738518.0,
+      "volume_spike": "False",
+      "volume_ratio": 0.7619516712592438,
+      "funding_rate": 0.00029311,
+      "trend": "BULLISH",
+      "support": 0.16581333333333326,
+      "resistance": 0.17717333333333327,
+      "current_price": 0.17168,
+      "high_24h": 0.18678,
+      "low_24h": 0.15391,
+      "momentum": 1.5317286652078828,
+      "volatility": 0.018447037728473593
+    }
+  },
+  {
+    "timestamp": "2026-03-04T18:40:08.973022",
+    "type": "signal",
+    "signal_id": "1000PEPEUSDT_20260304_184008",
+    "signal": {
+      "symbol": "1000PEPEUSDT",
+      "direction": "BUY",
+      "entry": 0.0037456,
+      "sl": 0.00372272,
+      "tp": 0.00378372,
+      "confidence": 0.938,
+      "risk_percent": 0.02,
+      "reasoning": "[VolumeSpikeAgent] 1000PEPEUSDT: Volume spike detected (3.8x avg); Bullish price action (+1.44%); Price above VWAP - buying pressure; Volume aligns with trend; Extreme volume (3.8x) - high conviction | [MomentumAgent] 1000PEPEUSDT: Bullish trend (EMA9 > EMA21 by 0.33%); Strong positive momentum (1.44%); RSI confirms momentum (66.7); Price above both EMAs | MTF: neutral trend, 100% aligned, HTF bias: neutral",
+      "agent_votes": {
+        "MomentumAgent": {
+          "action": "BUY",
+          "confidence": 0.75
+        },
+        "MeanReversionAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "BreakoutAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "VolumeSpikeAgent": {
+          "action": "BUY",
+          "confidence": 0.85
+        },
+        "FundingRateBiasAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        }
+      },
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    "timeframe": "1m",
+    "risk": {
+      "position_size": 8741258.741258794,
+      "suggested_leverage": 20,
+      "risk_amount": 200.0
+    },
+    "market_snapshot": {
+      "rsi_7": 74.92530318735285,
+      "rsi_14": 66.65959538196353,
+      "ema_fast": 0.0037239002292894776,
+      "ema_slow": 0.003711552363211604,
+      "vwap": 0.0036250085486348163,
+      "atr": 1.5250000000000073e-05,
+      "atr_avg": 1.5407142857142894e-05,
+      "volume_avg": 200044417.25,
+      "volume_current": 764495314.0,
+      "volume_spike": "True",
+      "volume_ratio": 3.82162783900434,
+      "funding_rate": 5.046e-05,
+      "trend": "BULLISH",
+      "support": 0.0036863000000000004,
+      "resistance": 0.0037891,
+      "current_price": 0.0037456,
+      "high_24h": 0.0037733,
+      "low_24h": 0.0035068,
+      "momentum": 1.4435446740514055,
+      "volatility": 0.01157105121060462
+    }
+  },
+  {
+    "timestamp": "2026-03-04T18:48:58.287307",
+    "type": "signal",
+    "signal_id": "ZECUSDT_20260304_184858",
+    "signal": {
+      "symbol": "ZECUSDT",
+      "direction": "BUY",
+      "entry": 236.81,
+      "sl": 236.03321429,
+      "tp": 238.10464286,
+      "confidence": 0.8,
+      "risk_percent": 0.02,
+      "reasoning": "[VolumeSpikeAgent] ZECUSDT: Volume spike detected (2.1x avg); Bullish price action (+0.45%); Price above VWAP - buying pressure; RSI has room (59.1) | MTF: neutral trend, 100% aligned, HTF bias: neutral",
+      "agent_votes": {
+        "MomentumAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "MeanReversionAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "BreakoutAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "VolumeSpikeAgent": {
+          "action": "BUY",
+          "confidence": 0.7
+        },
+        "FundingRateBiasAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        }
+      },
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    "timeframe": "1m",
+    "risk": {
+      "position_size": 257.471265788343,
+      "suggested_leverage": 20,
+      "risk_amount": 200.0
+    },
+    "market_snapshot": {
+      "rsi_7": 71.77243045835422,
+      "rsi_14": 59.08369109407143,
+      "ema_fast": 236.11122754241975,
+      "ema_slow": 236.02257444254568,
+      "vwap": 234.30526395475584,
+      "atr": 0.5178571428571449,
+      "atr_avg": 0.5003571428571425,
+      "volume_avg": 697.1998500000001,
+      "volume_current": 1469.64,
+      "volume_spike": "True",
+      "volume_ratio": 2.1079178373317204,
+      "funding_rate": 8.8e-07,
+      "trend": "NEUTRAL",
+      "support": 234.44666666666663,
+      "resistance": 239.54666666666662,
+      "current_price": 236.81,
+      "high_24h": 243.06,
+      "low_24h": 223.7,
+      "momentum": 0.4496288441145291,
+      "volatility": 0.006252632024568367
+    }
+  },
+  {
+    "timestamp": "2026-03-04T18:53:05.502901",
+    "type": "signal",
+    "signal_id": "PIPPINUSDT_20260304_185305",
+    "signal": {
+      "symbol": "PIPPINUSDT",
+      "direction": "BUY",
+      "entry": 0.3321,
+      "sl": 0.32888893,
+      "tp": 0.33745179,
+      "confidence": 0.9,
+      "risk_percent": 0.02,
+      "reasoning": "[MomentumAgent] PIPPINUSDT: Bullish trend (EMA9 > EMA21 by 0.37%); Strong positive momentum (1.53%); RSI confirms momentum (57.0); Price above both EMAs | MTF: neutral trend, 100% aligned, HTF bias: neutral",
+      "agent_votes": {
+        "MomentumAgent": {
+          "action": "BUY",
+          "confidence": 0.75
+        },
+        "MeanReversionAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "BreakoutAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "VolumeSpikeAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "FundingRateBiasAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        }
+      },
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    "timeframe": "1m",
+    "risk": {
+      "position_size": 62284.53443867654,
+      "suggested_leverage": 20,
+      "risk_amount": 200.0
+    },
+    "market_snapshot": {
+      "rsi_7": 57.660020042355356,
+      "rsi_14": 56.970085815416276,
+      "ema_fast": 0.33156442774986516,
+      "ema_slow": 0.33033424905730735,
+      "vwap": 0.3255430591715028,
+      "atr": 0.0021407142857142775,
+      "atr_avg": 0.0024560714285714247,
+      "volume_avg": 508715.6,
+      "volume_current": 316975.0,
+      "volume_spike": "False",
+      "volume_ratio": 0.6230888142608562,
+      "funding_rate": -0.00016367,
+      "trend": "BULLISH",
+      "support": 0.31756333333333336,
+      "resistance": 0.3446633333333334,
+      "current_price": 0.3321,
+      "high_24h": 0.35277,
+      "low_24h": 0.303,
+      "momentum": 1.534792711263307,
+      "volatility": 0.018252096325191775
+    }
+  },
+  {
+    "timestamp": "2026-03-04T19:24:07.017709",
+    "type": "signal",
+    "signal_id": "PIPPINUSDT_20260304_192407",
+    "signal": {
+      "symbol": "PIPPINUSDT",
+      "direction": "SELL",
+      "entry": 0.32673,
+      "sl": 0.32998607,
+      "tp": 0.32130321,
+      "confidence": 0.9,
+      "risk_percent": 0.02,
+      "reasoning": "[MomentumAgent] PIPPINUSDT: Bearish trend (EMA9 < EMA21 by 0.52%); Strong negative momentum (-1.62%); RSI confirms weakness (38.9); Price below both EMAs | MTF: neutral trend, 100% aligned, HTF bias: neutral",
+      "agent_votes": {
+        "MomentumAgent": {
+          "action": "SELL",
+          "confidence": 0.75
+        },
+        "MeanReversionAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "BreakoutAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "VolumeSpikeAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "FundingRateBiasAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        }
+      },
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    "timeframe": "1m",
+    "risk": {
+      "position_size": 61423.74089009143,
+      "suggested_leverage": 20,
+      "risk_amount": 200.0
+    },
+    "market_snapshot": {
+      "rsi_7": 34.270829543420064,
+      "rsi_14": 38.94162010318552,
+      "ema_fast": 0.32783855344161156,
+      "ema_slow": 0.329546670148377,
+      "vwap": 0.32439834176553983,
+      "atr": 0.0021707142857142836,
+      "atr_avg": 0.002417857142857136,
+      "volume_avg": 515541.05,
+      "volume_current": 289522.0,
+      "volume_spike": "False",
+      "volume_ratio": 0.5615886455598443,
+      "funding_rate": -0.00023249,
+      "trend": "BEARISH",
+      "support": 0.32122666666666666,
+      "resistance": 0.3356966666666667,
+      "current_price": 0.32673,
+      "high_24h": 0.34269,
+      "low_24h": 0.303,
+      "momentum": -1.6169828364950272,
+      "volatility": 0.0189210033450658
+    }
+  },
+  {
+    "timestamp": "2026-03-04T19:24:10.223597",
+    "type": "signal",
+    "signal_id": "ZECUSDT_20260304_192410",
+    "signal": {
+      "symbol": "ZECUSDT",
+      "direction": "BUY",
+      "entry": 238.46,
+      "sl": 237.5975,
+      "tp": 239.8975,
+      "confidence": 0.8,
+      "risk_percent": 0.02,
+      "reasoning": "[VolumeSpikeAgent] ZECUSDT: Volume spike detected (3.1x avg); Bullish price action (+0.54%); Price above VWAP - buying pressure; Extreme volume (3.1x) - high conviction | MTF: neutral trend, 100% aligned, HTF bias: neutral",
+      "agent_votes": {
+        "MomentumAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "MeanReversionAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "BreakoutAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "VolumeSpikeAgent": {
+          "action": "BUY",
+          "confidence": 0.7
+        },
+        "FundingRateBiasAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        }
+      },
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    "timeframe": "1m",
+    "risk": {
+      "position_size": 231.88405797101143,
+      "suggested_leverage": 20,
+      "risk_amount": 200.0
+    },
+    "market_snapshot": {
+      "rsi_7": 74.55782004079988,
+      "rsi_14": 65.9803727262332,
+      "ema_fast": 237.63796688985053,
+      "ema_slow": 237.4038196624458,
+      "vwap": 234.60999900934752,
+      "atr": 0.5750000000000008,
+      "atr_avg": 0.4828571428571432,
+      "volume_avg": 717.3164,
+      "volume_current": 2197.329,
+      "volume_spike": "True",
+      "volume_ratio": 3.063263296364059,
+      "funding_rate": 1.6e-07,
+      "trend": "NEUTRAL",
+      "support": 236.27666666666673,
+      "resistance": 239.61666666666673,
+      "current_price": 238.46,
+      "high_24h": 243.06,
+      "low_24h": 223.7,
+      "momentum": 0.5396745088118733,
+      "volatility": 0.007732940940427514
+    }
+  },
+  {
+    "timestamp": "2026-03-04T19:25:54.898748",
+    "type": "signal",
+    "signal_id": "POWERUSDT_20260304_192554",
+    "signal": {
+      "symbol": "POWERUSDT",
+      "direction": "BUY",
+      "entry": 0.16939,
+      "sl": 0.16795214,
+      "tp": 0.17178643,
+      "confidence": 0.85,
+      "risk_percent": 0.02,
+      "reasoning": "[MomentumAgent] POWERUSDT: Bullish trend (EMA9 > EMA21 by 0.11%); Strong positive momentum (1.29%); RSI confirms momentum (56.9); Price above both EMAs | MTF: neutral trend, 100% aligned, HTF bias: neutral",
+      "agent_votes": {
+        "MomentumAgent": {
+          "action": "BUY",
+          "confidence": 0.75
+        },
+        "MeanReversionAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "BreakoutAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "VolumeSpikeAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "FundingRateBiasAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        }
+      },
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    "timeframe": "1m",
+    "risk": {
+      "position_size": 139095.6004061579,
+      "suggested_leverage": 20,
+      "risk_amount": 200.0
+    },
+    "market_snapshot": {
+      "rsi_7": 67.57532028840306,
+      "rsi_14": 56.86465271059741,
+      "ema_fast": 0.16880265252725357,
+      "ema_slow": 0.16862111709886726,
+      "vwap": 0.17280319574015557,
+      "atr": 0.0009585714285714277,
+      "atr_avg": 0.0011507142857142846,
+      "volume_avg": 534394.6,
+      "volume_current": 314597.0,
+      "volume_spike": "False",
+      "volume_ratio": 0.5886979396872648,
+      "funding_rate": 0.00027181,
+      "trend": "BULLISH",
+      "support": 0.16537333333333337,
+      "resistance": 0.1731033333333334,
+      "current_price": 0.16939,
+      "high_24h": 0.18678,
+      "low_24h": 0.15391,
+      "momentum": 1.285577613011249,
+      "volatility": 0.013587816274749986
+    }
+  },
+  {
+    "timestamp": "2026-03-04T19:30:06.298264",
+    "type": "signal",
+    "signal_id": "ZECUSDT_20260304_193006",
+    "signal": {
+      "symbol": "ZECUSDT",
+      "direction": "BUY",
+      "entry": 240.16,
+      "sl": 239.17428571,
+      "tp": 241.80285714,
+      "confidence": 0.888,
+      "risk_percent": 0.02,
+      "reasoning": "[VolumeSpikeAgent] ZECUSDT: Volume spike detected (4.7x avg); Bullish price action (+1.21%); Price above VWAP - buying pressure; Volume aligns with trend; Extreme volume (4.7x) - high conviction | [MomentumAgent] ZECUSDT: Bullish trend (EMA9 > EMA21 by 0.29%); Strong positive momentum (1.21%); RSI confirms momentum (69.7); Price above both EMAs | MTF: neutral trend, 100% aligned, HTF bias: neutral",
+      "agent_votes": {
+        "MomentumAgent": {
+          "action": "BUY",
+          "confidence": 0.75
+        },
+        "MeanReversionAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "BreakoutAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "VolumeSpikeAgent": {
+          "action": "BUY",
+          "confidence": 0.85
+        },
+        "FundingRateBiasAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        }
+      },
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    "timeframe": "1m",
+    "risk": {
+      "position_size": 202.8985498424692,
+      "suggested_leverage": 20,
+      "risk_amount": 200.0
+    },
+    "market_snapshot": {
+      "rsi_7": 73.80185827809386,
+      "rsi_14": 69.7351475803573,
+      "ema_fast": 238.911717912373,
+      "ema_slow": 238.21060072018167,
+      "vwap": 234.7383399335108,
+      "atr": 0.6571428571428584,
+      "atr_avg": 0.5807142857142864,
+      "volume_avg": 1022.2539999999999,
+      "volume_current": 4854.58,
+      "volume_spike": "True",
+      "volume_ratio": 4.748898023387534,
+      "funding_rate": 1.46e-06,
+      "trend": "BULLISH",
+      "support": 236.78666666666666,
+      "resistance": 241.99666666666667,
+      "current_price": 240.16,
+      "high_24h": 243.06,
+      "low_24h": 223.7,
+      "momentum": 1.2052254530130573,
+      "volatility": 0.010626673217523967
+    }
+  },
+  {
+    "timestamp": "2026-03-04T19:31:02.285110",
+    "type": "signal",
+    "signal_id": "POWERUSDT_20260304_193102",
+    "signal": {
+      "symbol": "POWERUSDT",
+      "direction": "BUY",
+      "entry": 0.1714,
+      "sl": 0.16973393,
+      "tp": 0.17417679,
+      "confidence": 0.85,
+      "risk_percent": 0.02,
+      "reasoning": "[MomentumAgent] POWERUSDT: Bullish trend (EMA9 > EMA21 by 0.39%); Strong positive momentum (1.37%); RSI confirms momentum (67.7); Price above both EMAs | MTF: neutral trend, 100% aligned, HTF bias: neutral",
+      "agent_votes": {
+        "MomentumAgent": {
+          "action": "BUY",
+          "confidence": 0.75
+        },
+        "MeanReversionAgent": {
+          "action": "HOLD",
+          "confidence": 0.4
+        },
+        "BreakoutAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "VolumeSpikeAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "FundingRateBiasAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        }
+      },
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    "timeframe": "1m",
+    "risk": {
+      "position_size": 120042.97538518849,
+      "suggested_leverage": 20,
+      "risk_amount": 200.0
+    },
+    "market_snapshot": {
+      "rsi_7": 78.46106892701081,
+      "rsi_14": 67.71949219100044,
+      "ema_fast": 0.1700048576601305,
+      "ema_slow": 0.16934106999914422,
+      "vwap": 0.17271357214580335,
+      "atr": 0.0011107142857142923,
+      "atr_avg": 0.0010257142857142856,
+      "volume_avg": 605282.9,
+      "volume_current": 791549.0,
+      "volume_spike": "False",
+      "volume_ratio": 1.3077339538255581,
+      "funding_rate": 0.00026903,
+      "trend": "BULLISH",
+      "support": 0.16671333333333332,
+      "resistance": 0.17444333333333334,
+      "current_price": 0.1714,
+      "high_24h": 0.18678,
+      "low_24h": 0.15391,
+      "momentum": 1.3661363770773,
+      "volatility": 0.014375533726028315
+    }
+  },
+  {
+    "timestamp": "2026-03-04T19:33:00.306704",
+    "type": "signal",
+    "signal_id": "PIPPINUSDT_20260304_193300",
+    "signal": {
+      "symbol": "PIPPINUSDT",
+      "direction": "SELL",
+      "entry": 0.32184,
+      "sl": 0.32449393,
+      "tp": 0.31741679,
+      "confidence": 0.9,
+      "risk_percent": 0.02,
+      "reasoning": "[MomentumAgent] PIPPINUSDT: Bearish trend (EMA9 < EMA21 by 0.74%); Strong negative momentum (-1.50%); RSI confirms weakness (33.3); Price below both EMAs | MTF: neutral trend, 100% aligned, HTF bias: neutral",
+      "agent_votes": {
+        "MomentumAgent": {
+          "action": "SELL",
+          "confidence": 0.75
+        },
+        "MeanReversionAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "BreakoutAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "VolumeSpikeAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "FundingRateBiasAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        }
+      },
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    "timeframe": "1m",
+    "risk": {
+      "position_size": 75359.93790341199,
+      "suggested_leverage": 20,
+      "risk_amount": 200.0
+    },
+    "market_snapshot": {
+      "rsi_7": 30.767447385418052,
+      "rsi_14": 33.28391477305259,
+      "ema_fast": 0.3237239642078198,
+      "ema_slow": 0.3261392882250401,
+      "vwap": 0.3241331134860556,
+      "atr": 0.0017692857142857152,
+      "atr_avg": 0.0021585714285714285,
+      "volume_avg": 474310.55,
+      "volume_current": 412142.0,
+      "volume_spike": "False",
+      "volume_ratio": 0.8689285954107494,
+      "funding_rate": -0.00025788,
+      "trend": "BEARISH",
+      "support": 0.3151466666666667,
+      "resistance": 0.3338466666666667,
+      "current_price": 0.32184,
+      "high_24h": 0.34269,
+      "low_24h": 0.303,
+      "momentum": -1.4966486089431656,
+      "volatility": 0.018652548419830065
+    }
+  },
+  {
+    "timestamp": "2026-03-04T19:41:03.961834",
+    "type": "signal",
+    "signal_id": "PAXGUSDT_20260304_194103",
+    "signal": {
+      "symbol": "PAXGUSDT",
+      "direction": "BUY",
+      "entry": 5118.84,
+      "sl": 5112.88821429,
+      "tp": 5143.06333333,
+      "confidence": 0.85,
+      "risk_percent": 0.02,
+      "reasoning": "[MeanReversionAgent] PAXGUSDT: Oversold RSI7=22.8, RSI14=33.3; Volume spike confirms (1.7x avg); Price at support level; Price below VWAP | MTF: neutral trend, 100% aligned, HTF bias: neutral",
+      "agent_votes": {
+        "MomentumAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "MeanReversionAgent": {
+          "action": "BUY",
+          "confidence": 0.75
+        },
+        "BreakoutAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        },
+        "VolumeSpikeAgent": {
+          "action": "HOLD",
+          "confidence": 0.25
+        },
+        "FundingRateBiasAgent": {
+          "action": "HOLD",
+          "confidence": 0.0
+        }
+      },
+      "is_valid": true,
+      "rejection_reason": null
+    },
+    "timeframe": "1m",
+    "risk": {
+      "position_size": 33.603360360230624,
+      "suggested_leverage": 20,
+      "risk_amount": 200.0
+    },
+    "market_snapshot": {
+      "rsi_7": 22.756389375855505,
+      "rsi_14": 33.29357259978606,
+      "ema_fast": 5127.308768793129,
+      "ema_slow": 5129.14724791185,
+      "vwap": 5166.186684686958,
+      "atr": 3.9678571428572207,
+      "atr_avg": 4.296785714285728,
+      "volume_avg": 44.39665,
+      "volume_current": 73.98,
+      "volume_spike": "True",
+      "volume_ratio": 1.66634194246638,
+      "funding_rate": 5e-05,
+      "trend": "NEUTRAL",
+      "support": 5105.623333333335,
+      "resistance": 5143.063333333334,
+      "current_price": 5118.84,
+      "high_24h": 5216.18,
+      "low_24h": 5116.63,
+      "momentum": -0.2882944655254397,
+      "volatility": 0.0028485566709881478
+    }
   }
 ]
