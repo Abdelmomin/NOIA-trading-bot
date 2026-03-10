@@ -148,10 +148,6 @@ class TelegramSignalSender:
         current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         
         message = f"""
-{'═' * 35}
-{header_emoji} <b>NEW SIGNAL ALERT</b> {header_emoji}
-{'═' * 35}
-
 {direction_emoji} <b>{signal.symbol}</b> │ <b>{direction_text}</b>
 ⏱ Timeframe: <b>{tf.upper()}</b>
 
@@ -205,11 +201,9 @@ class TelegramSignalSender:
         pnl_amount = position_size * (pnl_percent / 100) if position_size > 0 else 0
         
         message = f"""
-{'═' * 35}
-🎯✅ <b>TAKE PROFIT HIT!</b> 🎉
-{'═' * 35}
 
-💎 <b>{symbol}</b>
+🎯✅ <b>TAKE PROFIT HIT! {symbol}</b> 🎉
+
 📈 Direction: <b>{'LONG' if direction == 'BUY' else 'SHORT'}</b>
 
 {'─' * 35}
@@ -266,11 +260,7 @@ class TelegramSignalSender:
         pnl_amount = position_size * (pnl_percent / 100) if position_size > 0 else 0
         
         message = f"""
-{'═' * 35}
-🛑❌ <b>STOP LOSS HIT</b> 📉
-{'═' * 35}
-
-💔 <b>{symbol}</b>
+🛑❌ <b>STOP LOSS HIT {symbol}</b> 📉
 📉 Direction: <b>{'LONG' if direction == 'BUY' else 'SHORT'}</b>
 
 {'─' * 35}
